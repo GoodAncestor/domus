@@ -1,5 +1,5 @@
 import {previewLink} from './brief.js';
-import {mirrorWidth,defaults,fields,revise,brief,parseProposal} from './openings.js?v=13';
+import {mirrorWidth,defaults,fields,revise,brief,parseProposal} from './openings.js';
 
 const $=id=>document.getElementById(id);
 const num=n=>Number(n.toFixed(2));

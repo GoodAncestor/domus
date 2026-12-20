@@ -1,5 +1,5 @@
 import {handoff} from '../brief.js';
-import {validate} from './building.js?v=15';
+import {validate} from './building.js';
 
 export function describeChanges(before,after){
   const prior=new Map(before.components.map(c=>[c.id,c]));

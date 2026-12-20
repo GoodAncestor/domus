@@ -1,4 +1,4 @@
-import {takeoff,partRows,estimate,empty,parseBook,csv,currencies} from './estimate.js?v=15';
+import {takeoff,partRows,estimate,empty,parseBook,csv,currencies} from './estimate.js';
 
 let book=empty();
 
@@ -12,7 +12,7 @@ export function openCosts(model,say=(en)=>en,study=null,original=null){
   const dialog=document.createElement('dialog');
   dialog.className='budget';
   dialog.setAttribute('aria-label',t('Cost worksheet','Hoja de costos'));
-  const link=document.createElement('link');link.rel='stylesheet';link.href=new URL('costs.css?v=5',import.meta.url);
+  const link=document.createElement('link');link.rel='stylesheet';link.href=new URL('costs.css',import.meta.url);
   if(!document.querySelector('link[href="'+link.href+'"]'))document.head.append(link);
   document.body.append(dialog);
   const el=(tag,text='',cls='')=>{const e=document.createElement(tag);e.className=cls;e.textContent=text;return e;};

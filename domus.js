@@ -1,11 +1,11 @@
-import {roofView} from './roof-view.js?v=15';
-import {rackDetail,solarLayout,solarPlan,solarSummary,withLoggia} from './solar.js?v=15';
+import {roofView} from './roof-view.js';
+import {rackDetail,solarLayout,solarPlan,solarSummary,withLoggia} from './solar.js';
 import {openingDemo} from './aperture.js';
 import {sectionControls,sectionModel,elevation} from './section.js';
-import {mountKit} from './kit.js?v=6';
-import {album,viewer} from './tour.js?v=15';
-import {mountRevision} from './redline.js?v=13';
-import {openCosts} from './costs.js?v=15';
+import {mountKit} from './kit.js';
+import {album,viewer} from './tour.js';
+import {mountRevision} from './redline.js';
+import {openCosts} from './costs.js';
 const $=id=>document.getElementById(id);
 let es=new URLSearchParams(location.search).get('lang')==='es';
 const say=(en,spanish)=>es?spanish:en;
@@ -143,7 +143,7 @@ function paintSolar(){
 }
 $('pv-bare').onchange=paintSolar;
 $('pv-single').onclick=async()=>{
-  const {solarBayFile}=await import('./js/building.js?v=15');
+  const {solarBayFile}=await import('./js/building.js');
   const bytes=await solarBayFile(variant.basis.power.solar);
   const link=document.createElement('a');
   link.href=URL.createObjectURL(new Blob([bytes],{type:'application/octet-stream'}));
@@ -171,8 +171,8 @@ function language(){
     const u=new URL(a.href);u.searchParams.set('lang',es?'es':'en');a.href=u.href;
   }
   document.documentElement.lang=es?'es':'en';
-  for(const a of document.querySelectorAll('[data-history]'))a.href=es?'history/es.html?v=13':'history/?v=13';
-  $('atlas').href=es?'history/atlas-es.html?v=13':'history/atlas.html?v=13';
+  for(const a of document.querySelectorAll('[data-history]'))a.href=es?'history/es.html':'history/';
+  $('atlas').href=es?'history/atlas-es.html':'history/atlas.html';
   for(const [el,original] of translated){
     if(es)el.textContent=el.dataset.es;else el.replaceChildren(...original.cloneNode(true).childNodes);
   }

@@ -1,5 +1,5 @@
 // A separate ground-floor study. Its only inputs are library keys, checked dimensions and placement.
-import {design,designs} from './kit.js?v=6';
+import {design,designs} from './kit.js';
 export function assemble(modules){
   if(!Array.isArray(modules)||!modules.length||modules.length>30)throw Error('Choose 1–30 modules');
   let width=0,depth=0;
