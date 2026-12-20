@@ -3,7 +3,7 @@ import {solarLayout,solarPlan,solarSummary,hasPV,withLoggia} from '../solar.js';
 import {mountVersions,historyOf} from './variations.js';
 import {context,base,repo,complete,site} from '../brief.js';
 import {sectionModel,sectionFields,sectionControls,elevation,initialSection,checkSection} from '../section.js';
-import {stageStudy,families,validate,solids,check,propose,schedule,fcstd} from './building.js';
+import {stageStudy,families,validate,solids,check,propose,schedule,fcstd,ifc} from './building.js';
 
 const $=id=>document.getElementById(id);
 let previewVersion=0;
@@ -154,7 +154,7 @@ function renderSection(query){
       $('pv-layout').innerHTML=solarPlan(layout);
       $('pv-info').textContent=solarSummary(layout);
       complete=layout.complete;
-      $('solar-cad').disabled=!complete;
+      $('solar-cad').disabled=$('solar-ifc').disabled=!complete;
     }
     $('apply-height').disabled=!complete||sameSolar&&sectionFields.every(([k])=>model.basis.section[k]===p[k]);
     status.textContent=(p.rise+p.high)+' ft to peak · '+(p.rise-p.clear)+' ft floor zone · '+
@@ -168,6 +168,10 @@ function renderSection(query){
   };
   $('solar-cad').onclick=async()=>{
     try{save('Domus-with-solar.FCStd',await fcstd(proposal(),true),'application/zip');}
+    catch(e){status.textContent=e.message;}
+  };
+  $('solar-ifc').onclick=async()=>{
+    try{save('Domus-with-solar.ifc',await ifc(proposal(),true),'application/x-step');}
     catch(e){status.textContent=e.message;}
   };
   $('reset-height').disabled=false;
@@ -335,6 +339,8 @@ function init(m){
   $('save').onclick=()=>json('building.json',model);
   $('cad').onclick=async()=>{try{save('building.FCStd',await fcstd(model,hasPV(model)),'application/zip');
     $('message').textContent='Open and recompute in FreeCAD to generate the parametric solids.';}catch(e){error(e);}};
+  $('ifc').onclick=async()=>{try{save('Domus.ifc',await ifc(model,hasPV(model)),'application/x-step');
+    $('message').textContent='IFC4 box solids, one storey per level. Unplaced items carry no geometry.';}catch(e){error(e);}};
   $('budget').onclick=async()=>{
     try{
       const {openCosts}=await import('../costs.js');

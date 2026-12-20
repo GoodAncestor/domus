@@ -16,3 +16,4 @@ for(const path of ['index.html','building.html','design/index.html','site-prep/i
 const catalog=JSON.parse(read('versions/catalog.json'));
 write('versions/entries.js','// Generated from catalog.json by scripts/sync_domus.mjs\nexport const catalog='+JSON.stringify(catalog,null,2)+';\n');
 await import('./navigation.mjs');
+await import('./export_ifc.mjs');

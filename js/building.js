@@ -155,3 +155,4 @@ export function stageStudy(m,study,level='L1') {
   }
   return {next:validate(out),first:group+study.parts[0].name};
 }
+export {ifc} from './ifc.js';
