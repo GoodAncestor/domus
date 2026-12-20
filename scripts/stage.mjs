@@ -35,11 +35,14 @@ const csp=[
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
-  "frame-ancestors 'self'"
+  "frame-ancestors 'self'",
+  'report-uri /domus/csp-report',
+  'report-to csp-endpoint'
 ].join('; ');
 writeFileSync(new URL('_headers',dist),'/domus/*\n'+[
   'Cache-Control: public, max-age=0, must-revalidate',
   'X-Content-Type-Options: nosniff',
   'Referrer-Policy: strict-origin-when-cross-origin',
+  'Reporting-Endpoints: csp-endpoint="/domus/csp-report"',
   'Content-Security-Policy-Report-Only: '+csp
 ].map(line=>'  '+line+'\n').join(''));

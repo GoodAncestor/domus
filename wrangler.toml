@@ -7,14 +7,21 @@ routes = [
   { pattern = "iconic-cad.goodancestor.com/domus", zone_name = "goodancestor.com" }
 ]
 
+# Keep our own console.log lines (CSP reports) but not the automatic per-request invocation log,
+# which would record request metadata for the Access-gated /domus/api/* calls.
+[observability.logs]
+enabled = true
+head_sampling_rate = 1
+invocation_logs = false
+
 [build]
 command = "npm test && npm run stage"
 
 [assets]
 directory = "./dist"
 binding = "ASSETS"
-# Only the staff save endpoint runs code; every other path is a static file.
-run_worker_first = ["/domus/api/*"]
+# Only the staff save endpoint and the public CSP report collector run code; every other path is a static file.
+run_worker_first = ["/domus/api/*", "/domus/csp-report"]
 html_handling = "auto-trailing-slash"
 
 [vars]

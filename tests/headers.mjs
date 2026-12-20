@@ -19,4 +19,7 @@ assert.deepEqual(csp['frame-ancestors'],["'self'"]);
 assert.ok(csp['connect-src'].includes('https://api.github.com'));
 assert.ok(csp['frame-src'].includes('https://docs.google.com'));
 assert.ok(csp['img-src'].includes('data:')&&csp['img-src'].includes('blob:'));
+assert.deepEqual(csp['report-uri'],['/domus/csp-report']);
+assert.deepEqual(csp['report-to'],['csp-endpoint']);
+assert.equal(h['Reporting-Endpoints'],'csp-endpoint="/domus/csp-report"');
 console.log('PASS headers');
