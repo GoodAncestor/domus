@@ -21,4 +21,24 @@ for(const path of readdirSync(root)){
 }
 // Keep the legacy download address /domus/domus.json that earlier pages and saved links use.
 cpSync(new URL('model/domus.json',out),new URL('domus.json',out));
-writeFileSync(new URL('_headers',dist),'/domus/*\n  Cache-Control: public, max-age=0, must-revalidate\n');
+// Report-only for now: Cloudflare injects an inline challenge-platform script into live pages, which an
+// enforcing script-src 'self' would block. Watch the reports, then enforce. Styles keep 'unsafe-inline'
+// for the style="" attributes in the pages.
+const csp=[
+  "default-src 'self'",
+  "script-src 'self'",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob:",
+  "connect-src 'self' https://api.github.com",
+  "frame-src https://docs.google.com",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'self'"
+].join('; ');
+writeFileSync(new URL('_headers',dist),'/domus/*\n'+[
+  'Cache-Control: public, max-age=0, must-revalidate',
+  'X-Content-Type-Options: nosniff',
+  'Referrer-Policy: strict-origin-when-cross-origin',
+  'Content-Security-Policy-Report-Only: '+csp
+].map(line=>'  '+line+'\n').join(''));
