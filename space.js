@@ -2,7 +2,7 @@ import {roofRings,hasPV} from './solar.js';
 import {pvMeshes} from './pv-mesh.js';
 // Millimetres in XY plan space become metres in Three's XZ plane.
 // Only the measured boxes carry IDs. Landscape and joinery are illustrations.
-import * as T from './three.module.js';
+import * as T from './three.module.min.js';
 
 export function space(canvas,model,readout,t){
   const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true});
