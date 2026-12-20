@@ -10,6 +10,8 @@
 // The publish-save workflow then registers it with scripts/register.mjs, runs
 // the tests and moves it to main; a failed check leaves a pull request instead.
 
+import {handleCspReport} from './csp-report.js';
+
 const REPO = 'GoodAncestor/domus';
 const TEAM = 'https://goodancestor.cloudflareaccess.com';
 const STAFF = /@goodancestor\.com$/i;
@@ -18,6 +20,7 @@ const MAX_BYTES = 8_000_000;
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === '/domus/csp-report') return handleCspReport(request);
     if (!url.pathname.startsWith('/domus/api/')) return env.ASSETS.fetch(request);
     try {
       if (url.pathname === '/domus/api/session' && request.method === 'GET') return await session(request, env);
