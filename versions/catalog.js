@@ -1,5 +1,5 @@
 import {base} from '../brief.js';
-import {revise} from '../openings.js?v=13';
+import {revise} from '../openings.js';
 
 // Only reviewed, repository-owned data files may be opened by a public link.
 import {catalog} from './entries.js';

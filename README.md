@@ -22,7 +22,7 @@ Follow the contribution instructions in [brief.js](brief.js). Ask the designer w
 
 ## Hosting
 
-Serve the repository root locally or run `npm run stage` and serve `dist/` to test the production path at `/domus/`. The staging script replaces only its generated site. Move an older unmarked build aside first.
+Serve the repository root locally or run `npm run stage` and serve `dist/` to test the production path at `/domus/`. The staging script replaces only its generated site. It also writes `dist/_headers` with `nosniff`, a referrer policy and a report-only Content-Security-Policy for `/domus/*`; the CSP is not enforcing yet. Move an older unmarked build aside first.
 
 For production, connect the existing GitHub repository `GoodAncestor/domus` in Cloudflare Workers Builds. Use the Worker name `goodancestor-domus`, production branch `main`, repository root and deploy command `npx wrangler deploy`. Leave the dashboard build command blank. The Wrangler build already runs the tests and stages the public assets. Use Node 22 or newer. No application credentials belong in this repository.
 

@@ -1,16 +1,17 @@
+import {esc} from './esc.js';
 import {previewLink} from './brief.js';
-import {mirrorWidth,defaults,fields,revise,brief,parseProposal} from './openings.js?v=13';
+import {mirrorWidth,defaults,fields,revise,brief,parseProposal} from './openings.js';
 
 const $=id=>document.getElementById(id);
 const num=n=>Number(n.toFixed(2));
-const label=(x,y,txt,size=450,fill='#203c37')=>`<text x="${x}" y="${y}" fill="${fill}" font-family="Arial,sans-serif" text-anchor="middle" font-size="${size}">${txt}</text>`;
+const label=(x,y,txt,size=450,fill='#203c37')=>`<text x="${x}" y="${y}" fill="${fill}" font-family="Arial,sans-serif" text-anchor="middle" font-size="${size}">${esc(txt)}</text>`;
 const rect=(x,y,w,h,fill)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}"/>`;
 // A plan section at 1.2 m, omitting overhead masonry so a passage stays visible.
 // Labels come from fixed strings only. No uploaded file supplies SVG markup.
 export function sheet(m,state,p,t=(en)=>en){
   const ink='#304852', red='#c23829', teal='#08796b', paper='#fffdf6';
   const after=state==='after';
-  let svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="9750 3740 10700 16800" role="img" aria-label="${t('Kitchen and office plan','Plano de cocina y despacho')}">
+  let svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="9750 3740 10700 16800" role="img" aria-label="${esc(t('Kitchen and office plan','Plano de cocina y despacho'))}">
   ${rect(9750,3740,10700,16800,paper)}
   ${rect(9750,5182,3153,9450,'#e8eddb')}
   ${rect(13208,6934,3912,5944,'#f8f0e2')}

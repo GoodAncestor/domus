@@ -1,11 +1,11 @@
 import {mountAssembly} from '../assembly.js';
 import {base,editor,previewLink,complete,prompt,handoff} from '../brief.js';
 import {setup,$,t,es,copy,download} from '../studio.js';
-import {sheet} from '../redline.js?v=13';
-import {defaults,brief,revise,fromLink,fields} from '../openings.js?v=13';
-import {viewer} from '../tour.js?v=15';
-import {openCosts} from '../costs.js?v=15';
-import {record,describeChanges} from '../js/variations.js?v=15';
+import {sheet} from '../redline.js';
+import {defaults,brief,revise,fromLink,fields} from '../openings.js';
+import {viewer} from '../tour.js';
+import {openCosts} from '../costs.js';
+import {record,describeChanges} from '../js/variations.js';
 
 setup();
 const model=JSON.parse($('domus-data').textContent);

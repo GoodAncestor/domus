@@ -1,4 +1,4 @@
-import {hasPV,solarLayout} from './solar.js?v=15';
+import {hasPV,solarLayout} from './solar.js';
 // Measured model quantities, not a procurement specification. Boxes already
 // exclude openings. Equipment reservations have no useful material volume.
 const names={
