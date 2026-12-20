@@ -30,4 +30,9 @@ Confirm that the two routes in wrangler.toml are available on the proxied host b
 
 ## Credits and licenses
 
-See [AUTHORS.md](AUTHORS.md) for the original Iconic CAD software credits, [LICENSE](LICENSE) for its AGPL terms and [THREE-LICENSE.txt](THREE-LICENSE.txt) for Three.js. JSZip retains its bundled notices. The original drawings are excluded.
+Two licences cover this repository.
+
+- **The house: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)** ([LICENSE-CONTENT.txt](LICENSE-CONTENT.txt)), © Andrew Malone and Good Ancestor Foundation. This covers the Domus design, the model data (`model/`, `versions/`, `history/`, `Domus.FCStd`), the drawings and illustrations, and the written text of the pages and docs. Anyone may build, adapt and use the design commercially. Credit Andrew Malone and Good Ancestor Foundation, and share published adaptations under the same licence.
+- **The software: [AGPL-3.0](LICENSE).** This covers the JavaScript, CSS and scripts, including the snapshot of the Iconic CAD building tools. See [AUTHORS.md](AUTHORS.md) for the original Iconic CAD software credits.
+
+Three.js is MIT ([THREE-LICENSE.txt](THREE-LICENSE.txt)). JSZip retains its bundled notices. The original drawings are excluded. Contributions are accepted under the licence of the files they change.
