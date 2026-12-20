@@ -17,7 +17,7 @@ writeFileSync(marker,signature);
 const dirs=['site-prep','design','team','model','versions','history','js','vendor'];
 for(const path of readdirSync(root)){
   if(path==='worker.js')continue;
-  if(dirs.includes(path)||/\.(html|js|css|jpg|svg|FCStd|txt)$/.test(path)||['AUTHORS.md','LICENSE'].includes(path))
+  if(dirs.includes(path)||/\.(html|js|css|jpg|svg|FCStd|ifc|txt)$/.test(path)||['AUTHORS.md','LICENSE'].includes(path))
     cpSync(new URL(path,root),new URL(path,out),{recursive:true});
 }
 // Keep the legacy download address /domus/domus.json that earlier pages and saved links use.
