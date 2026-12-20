@@ -86,14 +86,17 @@ async function save(request, env) {
   const ref = await gh('/git/refs', {method: 'POST', body: JSON.stringify({ref: 'refs/heads/' + branch, sha})});
   if (ref.status === 422) throw fail(409, 'This exact version was already sent. Save a revision to send changes.');
   if (!ref.ok) throw new Error('create ref ' + ref.status);
-  const file = JSON.stringify({schema: 'domus.submission/1', slug, savedBy: email, savedAt: new Date().toISOString(), design}, null, 2) + '\n';
+  // The repository is public: record staff addresses, never an outside editor's.
+  const savedBy = STAFF.test(email) ? email : 'approved editor';
+  const authorEmail = STAFF.test(email) ? email : 'domus-editor@goodancestor.com';
+  const file = JSON.stringify({schema: 'domus.submission/1', slug, savedBy, savedAt: new Date().toISOString(), design}, null, 2) + '\n';
   const put = await gh('/contents/submissions/' + slug + '.json', {
     method: 'PUT',
     body: JSON.stringify({
       branch,
-      message: 'Save ' + last.title + ' (' + last.kind + ') from the editor\n\nCredit: ' + last.author + '\nSaved by: ' + email + '\n\n' + last.note,
+      message: 'Save ' + last.title + ' (' + last.kind + ') from the editor\n\nCredit: ' + last.author + '\nSaved by: ' + savedBy + '\n\n' + last.note,
       content: base64(file),
-      author: {name: last.author, email},
+      author: {name: last.author, email: authorEmail},
     }),
   });
   if (!put.ok) throw new Error('commit ' + put.status);
@@ -111,8 +114,10 @@ async function staff(request, env) {
   const token = request.headers.get('cf-access-jwt-assertion');
   if (!token || !env.ACCESS_AUD) throw fail(401, 'Sign in with a Good Ancestor account to save to the repository.');
   const claims = await verifyAccess(token, env.ACCESS_AUD);
-  const email = String(claims.email || '');
-  if (!STAFF.test(email)) throw fail(403, 'Saving to the repository needs a Good Ancestor account.');
+  const email = String(claims.email || '').toLowerCase();
+  // EXTRA_EDITORS is a secret (comma-separated emails), kept out of this public repository.
+  const extra = String(env.EXTRA_EDITORS || '').toLowerCase().split(',').map(s => s.trim()).filter(Boolean);
+  if (!STAFF.test(email) && !extra.includes(email)) throw fail(403, 'Saving to the repository needs a Good Ancestor account.');
   return email;
 }
 

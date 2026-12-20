@@ -39,6 +39,10 @@ const same={origin:'https://iconic-cad.goodancestor.com','content-type':'applica
 const post=(headers,token)=>call('/domus/api/save',{method:'POST',body:'{}',headers},token);
 assert.equal((await post(same)).status,401);
 assert.equal((await post(same,await jwt({...good,email:'someone@gmail.com'}))).status,403);
+// An outside editor on the private EXTRA_EDITORS list gets through (503 = past the checks, no GitHub secrets here).
+env.EXTRA_EDITORS='Friend@Example.org, other@example.org';
+assert.equal((await post(same,await jwt({...good,email:'friend@example.org'}))).status,503);
+delete env.EXTRA_EDITORS;
 // Cross-site form posts are refused even with a valid staff token.
 for(const h of [{...same,origin:'https://evil.example'},{...same,'content-type':'text/plain'},{'content-type':'application/json'},{...same,'sec-fetch-site':'cross-site'}])
   assert.match((await (await post(h,await jwt(good))).json()).error,/from the Domus editor/);
@@ -73,5 +77,5 @@ assert.match(submit(second),/revision/);
 assert.equal(JSON.parse(readFileSync(join(tmp,'versions/shaded-loggia.json'),'utf8')).lineage.entries.length,2);
 const other=record(primary,{title:'Shaded loggia',author:'Someone',note:'Unrelated design, same name.',kind:'branch'},base.commit);
 assert.throws(()=>submit(other),/different history/);
-assert.throws(()=>submit(first,'shaded-loggia','someone@gmail.com'),/Good Ancestor account/);
+assert.throws(()=>submit(first,'shaded-loggia','someone@gmail.com'),/editor account/);
 console.log('PASS staff save: Access token checks, routing, new design, revision, conflicting history, non-staff file');

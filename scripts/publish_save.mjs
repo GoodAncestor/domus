@@ -19,7 +19,7 @@ for(const name of names){
   const sub=JSON.parse(readFileSync(new URL(name,dir),'utf8'));
   const slug=name.slice(0,-5);
   if(sub.schema!=='domus.submission/1'||sub.slug!==slug)throw Error(name+': not a saved design');
-  if(!/@goodancestor\.com$/i.test(sub.savedBy||''))throw Error(name+': saved without a Good Ancestor account');
+  if(!/@goodancestor\.com$/i.test(sub.savedBy||'')&&sub.savedBy!=='approved editor')throw Error(name+': saved without an editor account');
   const model=validate(sub.design);
   const history=historyOf(model),last=history.at(-1);
   const target=new URL('versions/'+slug+'.json',root);
