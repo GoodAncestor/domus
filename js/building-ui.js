@@ -1,9 +1,9 @@
-import {roofView} from '../roof-view.js?v=15';
-import {solarLayout,solarPlan,solarSummary,hasPV,withLoggia} from '../solar.js?v=15';
-import {mountVersions,historyOf} from './variations.js?v=15';
+import {roofView} from '../roof-view.js';
+import {solarLayout,solarPlan,solarSummary,hasPV,withLoggia} from '../solar.js';
+import {mountVersions,historyOf} from './variations.js';
 import {context,base,repo,complete,site} from '../brief.js';
 import {sectionModel,sectionFields,sectionControls,elevation,initialSection,checkSection} from '../section.js';
-import {stageStudy,families,validate,solids,check,propose,schedule,fcstd} from './building.js?v=15';
+import {stageStudy,families,validate,solids,check,propose,schedule,fcstd} from './building.js';
 
 const $=id=>document.getElementById(id);
 let previewVersion=0;
@@ -209,7 +209,7 @@ async function loadExample(query){
   const version=previewVersion;
   $('changes').open=true;
   try{
-    const {fromLink}=await import('../openings.js?v=13');
+    const {fromLink}=await import('../openings.js');
     if(version!==previewVersion)return;
     $('proposal').value=JSON.stringify(fromLink(query),null,2);
     await preview();
@@ -222,7 +222,7 @@ async function preview(){
   try {
     const data=JSON.parse($('proposal').value);
     if(data?.schema==='iconic.domus-openings/1'){
-      const [{revise},{sheet}]=await Promise.all([import('../openings.js?v=13'),import('../redline.js?v=13')]);
+      const [{revise},{sheet}]=await Promise.all([import('../openings.js'),import('../redline.js')]);
       if(version!==previewVersion)return;
       const {next,changes,built,removed}=revise(model,data);
       const hits=check(validate(next));
@@ -337,7 +337,7 @@ function init(m){
     $('message').textContent='Open and recompute in FreeCAD to generate the parametric solids.';}catch(e){error(e);}};
   $('budget').onclick=async()=>{
     try{
-      const {openCosts}=await import('../costs.js?v=15');
+      const {openCosts}=await import('../costs.js');
       openCosts(model);
     }catch{error(new Error('Cost worksheet unavailable. Serve the landing directory at /about/.'));}
   };
@@ -372,7 +372,7 @@ function init(m){
     $('section').scrollIntoView({block:'start'});
   }
   else if(q.has('study')){
-    import('../kit.js?v=6').then(({design})=>{
+    import('../kit.js').then(({design})=>{
       const values=Object.fromEntries([...q.entries()].map(([k,v])=>[k,Number(v)]));
       addPart(design(q.get('study'),values));
     }).catch(error);

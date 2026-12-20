@@ -1,4 +1,4 @@
-import {solarLayout} from './solar.js?v=15';
+import {solarLayout} from './solar.js';
 
 // Lightweight 3D and the CAD editor share the same roof and module corners
 // as the WebGL tour. Lift follows the upper storey. Projection uses mm.
