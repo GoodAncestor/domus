@@ -16,6 +16,7 @@ mkdirSync(out,{recursive:true});
 writeFileSync(marker,signature);
 const dirs=['site-prep','design','team','model','versions','history','js','vendor'];
 for(const path of readdirSync(root)){
+  if(path==='worker.js')continue;
   if(dirs.includes(path)||/\.(html|js|css|jpg|svg|FCStd|txt)$/.test(path)||['AUTHORS.md','LICENSE'].includes(path))
     cpSync(new URL(path,root),new URL(path,out),{recursive:true});
 }

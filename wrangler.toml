@@ -1,4 +1,5 @@
 name = "goodancestor-domus"
+main = "worker.js"
 compatibility_date = "2025-09-01"
 workers_dev = false
 routes = [
@@ -11,4 +12,11 @@ command = "npm test && npm run stage"
 
 [assets]
 directory = "./dist"
+binding = "ASSETS"
+# Only the staff save endpoint runs code; every other path is a static file.
+run_worker_first = ["/domus/api/*"]
 html_handling = "auto-trailing-slash"
+
+[vars]
+# Cloudflare Access app "Domus editor: staff save to repository" (f40767ac-6ee9-459d-b4f3-7f6ccb09933a), policy "Allow GA staff".
+ACCESS_AUD = "020f2e55fc89e926c0464e200214f44e57fc4b665023e6361fe7a84fa30757d8"

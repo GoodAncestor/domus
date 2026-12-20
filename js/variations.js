@@ -13,6 +13,7 @@ export function describeChanges(before,after){
   return added+' added · '+changed+' modified · '+prior.size+' removed'+levels;
 }
 const prefix='iconic.domus.v1.';
+export const slugFor=name=>name.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,64).replace(/-+$/,'');
 const label=(x,n)=>typeof x==='string' && x.trim() && x.length<=n && !/[\x00-\x1F]/.test(x);
 const requireValue=(ok,msg)=>{if(!ok)throw Error(msg);};
 export function historyOf(model){
@@ -119,6 +120,38 @@ export function mountVersions({current,restore,save,primary,show,base,repo,compl
     save('Domus-'+last.id.slice(0,8)+'.json',json);
     status(stored?'Saved in this browser. Keep the downloaded JSON to reopen elsewhere.':'Browser storage unavailable or full. Keep the downloaded JSON.');
   });
+  $('v-repo').onclick=()=>toRepo().catch(e=>status(e.message));
+  async function toRepo(){
+    const m=current(),entries=historyOf(m),r=entries.at(-1);
+    requireValue(r,'Save your variation first, then send it to the repository.');
+    let snapshot=latest?.id===r.id?latest.json:null;
+    if(!snapshot)try{snapshot=JSON.stringify(read(r.id));}catch{}
+    requireValue(snapshot&&snapshot===JSON.stringify(m),'Save this version first, then send it to the repository.');
+    const name=entries.findLast(e=>e.kind==='branch')?.title||r.title;
+    const slug=slugFor(name);
+    requireValue(slug,'Give the design a name with letters or numbers.');
+    const send=()=>fetch('api/save',{method:'POST',credentials:'same-origin',redirect:'manual',
+      headers:{'content-type':'application/json'},body:JSON.stringify({slug,design:JSON.parse(snapshot)})});
+    status('Sending to the repository…');
+    let res=await send();
+    if(res.type==='opaqueredirect'||res.status===401){
+      status('Sign in with your Good Ancestor account in the window that opened.');
+      await signIn();
+      res=await send();
+    }
+    const data=await res.json().catch(()=>({}));
+    requireValue(res.ok,data.error||'The repository did not accept the design. Your browser copy is unchanged.');
+    status('Sent as '+slug+'. Checks are running; it appears in Published designs when they pass.');
+  }
+  function signIn(){
+    return new Promise((resolve,reject)=>{
+      const w=open('api/session','domus-sign-in','width=480,height=640');
+      if(!w)return reject(Error('Allow pop-ups for this site to sign in.'));
+      const done=e=>{if(e.origin===location.origin&&e.data?.domus==='signed-in'){removeEventListener('message',done);clearInterval(t);resolve();}};
+      addEventListener('message',done);
+      const t=setInterval(()=>{if(w.closed){clearInterval(t);removeEventListener('message',done);setTimeout(resolve,300);}},500);
+    });
+  }
   $('v-full').onclick=safe(()=>save('Domus-design-brief.json',JSON.stringify(complete(current()),null,2)));
   $('v-developer').onclick=safe(()=>save('Domus-developer-brief.json',JSON.stringify(complete(current(),true),null,2)));
   $('v-prepare').onclick=safe(()=>{

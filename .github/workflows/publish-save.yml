@@ -1,0 +1,48 @@
+# A staff member saved a design from the editor (worker.js commits it to a
+# save/* branch). Register it, run the tests and put it on main. If anything
+# fails, open a pull request so the save is visible and nothing is lost.
+name: publish-save
+on:
+  push:
+    branches: ['save/**']
+permissions:
+  contents: write
+  pull-requests: write
+concurrency:
+  group: publish-save
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Rebase the save onto the latest main
+        run: |
+          git config user.name "Domus editor"
+          git config user.email "domus-editor@goodancestor.com"
+          git rebase origin/main
+      - name: Register the design
+        run: node scripts/publish_save.mjs
+      - name: Test
+        run: npm test
+      - name: Commit and push to main
+        run: |
+          git add -A
+          AUTHOR=$(git log -1 --format='%an <%ae>')
+          git commit -m "Publish $(git log -1 --format=%s | sed 's/^Save //')" -m "Registered by the publish-save workflow from ${GITHUB_REF_NAME}." --author="$AUTHOR"
+          git push origin HEAD:main
+          git push origin --delete "${GITHUB_REF_NAME}"
+      - name: Open a pull request if publishing failed
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh pr view "${GITHUB_REF_NAME}" >/dev/null 2>&1 && exit 0
+          gh pr create --head "${GITHUB_REF_NAME}" --base main \
+            --title "Saved design needs review: ${GITHUB_REF_NAME#save/}" \
+            --body "The editor saved this design but automatic publishing failed. See ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID} for the reason. The saved file is in submissions/."
