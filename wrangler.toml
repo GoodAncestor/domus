@@ -6,6 +6,9 @@ routes = [
   { pattern = "iconic-cad.goodancestor.com/domus", zone_name = "goodancestor.com" }
 ]
 
+[build]
+command = "npm test && npm run stage"
+
 [assets]
 directory = "./dist"
 html_handling = "auto-trailing-slash"

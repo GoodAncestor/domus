@@ -4,7 +4,7 @@ An open-source courtyard house for the Caribbean. Andrew Malone designed the hou
 
 ## Explore
 
-Serve this directory over HTTP, for example with `python3 -m http.server 8000`. Start at [the house](index.html), [the design workshop](design/index.html), [the archive](versions/index.html), or [the editor](building.html). No application server or model-provider account is required. The workshop returns previews locally. It sends no requests to an LLM. The team page embeds the foundation’s existing Google Form. Public history uses read-only GitHub requests and keeps the original milestones available offline.
+Serve this directory over HTTP, for example with `python3 -m http.server 8000`. Start at [the house](index.html), [the design workshop](design/index.html), [the archive](versions/index.html), [site preparation](site-prep/index.html), or [the editor](building.html). No application server or model-provider account is required. The workshop returns previews locally. It sends no requests to an LLM. The team page embeds the foundation’s existing Google Form. Public history uses read-only GitHub requests and keeps the original milestones available offline.
 
 ## Project boundaries
 
@@ -22,7 +22,11 @@ Follow the contribution instructions in [brief.js](brief.js). Ask the designer w
 
 ## Hosting
 
-The static site can be served at the repository root or a directory such as /domus/. For the existing public address use a separate Cloudflare static assets deployment. Run `node scripts/stage.mjs` in a clean checkout and preview the dist directory over HTTP at /domus/. The included wrangler.toml scopes deployment to the Domus paths only. Verify the zone and routes before activation. Keep the previous site available until the production paths and old links have been checked. Removing the two new routes restores the existing proxy. Deployments require access to the domain. No secrets are part of this project.
+Serve the repository root locally or run `npm run stage` and serve `dist/` to test the production path at `/domus/`. The staging script replaces only its generated site. Move an older unmarked build aside first.
+
+For production, connect the existing GitHub repository `GoodAncestor/domus` in Cloudflare Workers Builds. Use the Worker name `goodancestor-domus`, production branch `main`, repository root and deploy command `npx wrangler deploy`. Leave the dashboard build command blank. The Wrangler build already runs the tests and stages the public assets. Use Node 22 or newer. No application credentials belong in this repository.
+
+Confirm that the two routes in wrangler.toml are available on the proxied host before deploying. The routes cover only `/domus` and `/domus/*`. The Iconic CAD homepage and all other paths keep their existing origin. Verify the house, `/domus/site-prep/`, `/domus/design/`, and a legacy link such as `/domus/?v=11#revision`. For rollback remove only the two new route bindings to return traffic to the previous handler.
 
 ## Credits and licenses
 

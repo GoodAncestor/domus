@@ -193,7 +193,7 @@ async function loadExample(query){
   const version=previewVersion;
   $('changes').open=true;
   try{
-    const {fromLink}=await import('../openings.js?v=11');
+    const {fromLink}=await import('../openings.js?v=13');
     if(version!==previewVersion)return;
     $('proposal').value=JSON.stringify(fromLink(query),null,2);
     await preview();
@@ -206,7 +206,7 @@ async function preview(){
   try {
     const data=JSON.parse($('proposal').value);
     if(data?.schema==='iconic.domus-openings/1'){
-      const [{revise},{sheet}]=await Promise.all([import('../openings.js?v=11'),import('../redline.js?v=11')]);
+      const [{revise},{sheet}]=await Promise.all([import('../openings.js?v=13'),import('../redline.js?v=13')]);
       if(version!==previewVersion)return;
       const {next,changes,built,removed}=revise(model,data);
       const hits=check(validate(next));

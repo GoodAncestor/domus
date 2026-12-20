@@ -2,8 +2,8 @@ import {solarLayout,solarPlan,solarSummary,withLoggia} from './solar.js';
 import {openingDemo} from './aperture.js';
 import {sectionControls,sectionModel,elevation} from './section.js';
 import {mountKit} from './kit.js?v=6';
-import {album,viewer} from './tour.js?v=11';
-import {mountRevision} from './redline.js?v=11';
+import {album,viewer} from './tour.js?v=13';
+import {mountRevision} from './redline.js?v=13';
 import {openCosts} from './costs.js?v=5';
 const $=id=>document.getElementById(id);
 let es=new URLSearchParams(location.search).get('lang')==='es';
@@ -147,8 +147,8 @@ function language(){
     const u=new URL(a.href);u.searchParams.set('lang',es?'es':'en');a.href=u.href;
   }
   document.documentElement.lang=es?'es':'en';
-  for(const a of document.querySelectorAll('[data-history]'))a.href=es?'history/es.html?v=11':'history/?v=11';
-  $('atlas').href=es?'history/atlas-es.html?v=11':'history/atlas.html?v=11';
+  for(const a of document.querySelectorAll('[data-history]'))a.href=es?'history/es.html?v=13':'history/?v=13';
+  $('atlas').href=es?'history/atlas-es.html?v=13':'history/atlas.html?v=13';
   for(const [el,original] of translated){
     if(es)el.textContent=el.dataset.es;else el.replaceChildren(...original.cloneNode(true).childNodes);
   }
