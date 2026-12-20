@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node tests/building.mjs && node tests/building_variations.mjs && node tests/site.mjs && node tests/solar.mjs && node tests/earth.mjs && node tests/escape.mjs && node tests/headers.mjs && node tests/save.mjs",
+    "test": "node tests/building.mjs && node tests/building_variations.mjs && node tests/site.mjs && node tests/solar.mjs && node tests/earth.mjs && node tests/escape.mjs && node tests/headers.mjs && node tests/csp-report.mjs && node tests/save.mjs",
     "stage": "node scripts/stage.mjs"
   }
 }
