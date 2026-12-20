@@ -231,3 +231,7 @@ body:has(dialog[open]){overflow:hidden}
 #pv-summary{white-space:pre-line;font-size:16px;line-height:1.8;margin-bottom:20px}
 #solar{scroll-margin-top:30px}
 #pv-drawing{padding:10px 4px;background:#fffcf5;border:var(--fine)}
+.pv-toggle{margin:18px 0}
+#pv-detail{border:var(--fine);background:#fffcf5;padding:8px}
+#pv-detail svg{display:block;width:100%}
+#pv-detail:empty{display:none}

@@ -19,6 +19,16 @@ export function takeoff(model,level='all'){
       const key='roof_PV_'+layout.watts;
       rows.set(key,{key,names:['PV module · '+layout.watts+' W','Panel solar · '+layout.watts+' W'],
         qty:layout.panels.length,unit:'ea',family:'electrical',ids:[c.id],unplaced:0});
+      // Price each rebated blank once. Its shoulder is a second CAD solid.
+      for(const [kind,en,es] of [['runner','Timber runner','Larguero'],['front','Front block · 2×6','Tope delantero · 2×6'],['back','Rear support · 2×4','Soporte trasero · 2×4']]){
+        for(const part of layout.parts.filter(p=>p.kind===kind)){
+          const [a,,,b]=part.corners;
+          const mm=Math.round((kind==='back'?part.thick:Math.hypot(...b.map((v,i)=>v-a[i])))*1000);
+          const code='roof_PV_'+kind+'_'+mm;
+          if(!rows.has(code))rows.set(code,{key:code,names:[en,es].map(s=>s+' · '+mm+' mm'),unit:'ea',family:'electrical',qty:0,ids:[],unplaced:0});
+          rows.get(code).qty++;
+        }
+      }
       continue;
     }
     const volume=bulk.includes(c.family);

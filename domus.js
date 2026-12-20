@@ -1,4 +1,4 @@
-import {solarLayout,solarPlan,solarSummary,withLoggia} from './solar.js';
+import {rackDetail,solarLayout,solarPlan,solarSummary,withLoggia} from './solar.js';
 import {openingDemo} from './aperture.js';
 import {sectionControls,sectionModel,elevation} from './section.js';
 import {mountKit} from './kit.js?v=6';
@@ -122,11 +122,22 @@ let variant;
 function paintSolar(){
   variant=withLoggia(variant,$('loggia').checked);
   const layout=solarLayout(variant);
-  $('pv-drawing').innerHTML=solarPlan(layout,say);
+  $('pv-drawing').innerHTML=solarPlan(layout,say,$('pv-bare').checked);
+  $('pv-detail').innerHTML=rackDetail(layout,say);
   $('pv-summary').textContent=solarSummary(layout,say);
   $('pv-editor').href='./building.html?'+new URLSearchParams({case:'section',...heights,solar:Number(layout.extra)});
   $('pv-cost').disabled=!layout.complete;
 }
+$('pv-bare').onchange=paintSolar;
+$('pv-single').onclick=async()=>{
+  const {solarBayFile}=await import('./js/building.js');
+  const bytes=await solarBayFile(variant.basis.power.solar);
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(new Blob([bytes],{type:'application/octet-stream'}));
+  link.download='ICHL-150-Domus.FCStd';
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+};
 $('loggia').onchange=paintSolar;
 $('pv-walk').onclick=()=>openView('solar',13,variant);
 $('pv-cost').onclick=()=>openCosts(variant,say,null,model);

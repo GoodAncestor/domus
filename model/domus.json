@@ -80,13 +80,15 @@
     "power": {
       "pv_kWp": 20,
       "solar": {
-        "version": 1,
+        "version": 2,
         "module_mm": [1130, 2100, 40],
         "watts": 500,
-        "rows": {"north": 14, "east": 13, "west": 13},
-        "loggia": {"enabled": false, "count": 6, "tilt_deg": 15, "facing": "south"},
+        "rows": {"north": 16, "east": 15, "west": 9},
+        "courses": {"north": [7, 5, 4], "east": [6, 4, 3, 2], "west": [6, 3]},
+        "rack": {"type": "ICHL-150", "runner_mm": [139.7, 38.1, 1270], "inset_mm": 350, "gap_mm": 610, "tilt_deg": 10},
+        "loggia": {"enabled": false, "count": 3, "tilt_deg": 15, "facing": "south"},
         "intent": "PV above east, west and north roof planes only. Keep the main south roof clear. Optional reverse-tilt row on the courtyard walkway.",
-        "status": "Concept layout. Module choice, counts, racking clearances and tilt are illustrative."
+        "status": "Concept only. OSE ICHL-150 adapted for landscape modules. Verify frame, access, structure, uplift, anchorage and waterproofing."
       },
       "inverter_kW": 16,
       "battery_usable_kWh": 40,

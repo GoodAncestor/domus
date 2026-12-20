@@ -8,7 +8,7 @@ export const base={
   // Historical import, not a revision in the new repository.
   commit:'144b82f07f26c39e63857a7410b1d0eda9a77f9e',
   source:'https://github.com/OpenSourceEcology/iconic-cad/blob/144b82f07f26c39e63857a7410b1d0eda9a77f9e/web/data/domus.json',
-  blob:'62aa85fa3a94f5e9c7e45b9825736c97aafad2b3'
+  blob:'ca611866af1fd274954da95de9ef91b0f84c1e96'
 };
 export const credits={
   design:'Andrew Malone · design engineer and author of the 2016 and 2025 essays',
@@ -31,7 +31,7 @@ export function context(model){
     modelSource:repo+'/blob/main/'+base.file,notes:repo+'/blob/main/docs/domus.md',
     history:site+'history/',tutorial:site+'design/',versions:site+'versions/',editor,
     workingRevision:model?.revision??base.revision,workingVersion:model?.lineage?.entries?.at(-1)?.id??null,
-    solar:model?.modules?undefined:'Solar layer v1 uses basis.power.solar and solar.js. East, west and north roof only. Preserve the open courtyard and clear south roof. Only the optional loggia row faces south on reverse-tilt supports above the walkway. Keep its capacity separate from the 20 kWp target. Do not replace L2_pv with an axis-aligned box.',
+    solar:model?.modules?undefined:'Read basis.power.solar, solar.js and racking.js. Preserve v1 saves. For v2 keep 610 mm clear in plan between landscape bays, two separate runners per module and one front and one rear mount per runner. Check ICHL-150, frame fit and joist positions independently. East, west and north roof only. Preserve the open courtyard and clear south roof. Only the optional loggia row faces south on reverse-tilt supports above the walkway. Keep its capacity separate from the 20 kWp target. Do not replace L2_pv with an axis-aligned box.',
     coordinates:'Millimetres. Local box [x,y,z,width,depth,height] from the top left of each level. X right, Y down, Z up. Add the level origin for world coordinates. Opening volumes reserve space. Never measure a rendering.',
     review:'Resolve ambiguous dimensions before changing a plan. Preserve unrelated components. Do not imply engineering approval. Present a preview for review before any public action.',
     delivery:'For edits to existing components return a downloadable iconic.change/1 file to open in the editor. Include every dependent component with exact before geometry, valid after geometry and reasons. For bigger redesigns use authorized project tools or return a design proposal.',
@@ -47,7 +47,7 @@ export function complete(model,developer=false){
     model
   };
   if(developer)result.development={
-    read:['docs/domus.md','js/building.js','js/building-ui.js','openings.js','section.js','solar.js','tests/building.mjs'],
+    read:['docs/domus.md','js/building.js','js/building-ui.js','openings.js','section.js','solar.js','racking.js','tests/solar.mjs','tests/building.mjs'],
     checks:['node scripts/sync_domus.mjs','npm test'],
     review:'Preserve model IDs, update revision and dependent studies. Review FreeCAD export, plans, costs and walkthrough. Report checks actually performed.'
   };

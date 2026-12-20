@@ -19,7 +19,11 @@ export function pvMeshes(model,plane){
   const material=new T.MeshStandardMaterial({map:texture,roughness:.34,metalness:.17,clippingPlanes:[plane],clipShadows:true});
   const rim=new T.MeshStandardMaterial({color:0x87959b,clippingPlanes:[plane],clipShadows:true});
   const [w,l,h]=model.basis.power.solar.module_mm.map(x=>x/1000);
-  const module=new T.BoxGeometry(w,h,l);
+  const wide=layout.parts.length>0;
+  if(wide){texture.center.set(.5,.5);texture.rotation=Math.PI/2;}
+  const module=new T.BoxGeometry(wide?l:w,h,wide?w:l);
+  const wood=color=>new T.MeshStandardMaterial({color,clippingPlanes:[plane],clipShadows:true});
+  const runner=wood(0x99623d),block=wood(0xe5b475);
   const brace=new T.BoxGeometry();
   const vec=([x,y,z])=>new T.Vector3(x,z,y);
   const meshes=[];
@@ -36,7 +40,7 @@ export function pvMeshes(model,plane){
     meshes.push(mesh);
     const optional=panel.side==='loggia';
     (optional?extra:layer).add(mesh);
-    if(optional){
+    if(optional&&!wide){
       const ring=layout.rings.at(-1)[2],outer=layout.rings.at(-2)[2];
       for(const point of [a,b,c,d]){
         const post=new T.Mesh(brace,rim);
@@ -48,5 +52,18 @@ export function pvMeshes(model,plane){
       }
     }
   }
-  return {layer,extra,meshes,dispose(){for(const item of [module,brace,texture,material,rim])item.dispose();}};
+  for(const part of layout.parts){
+    const [a,b,c,d]=part.corners.map(vec);
+    const down=d.clone().sub(a).normalize();
+    const across=new T.Vector3(down.z,0,-down.x).normalize();
+    const normal=down.clone().cross(across).normalize();
+    const mesh=new T.Mesh(brace,part.kind==='runner'?runner:block);
+    mesh.scale.set(a.distanceTo(b),part.thick,a.distanceTo(d));
+    mesh.position.copy(a).lerp(c,.5).addScaledVector(normal,-part.thick/2);
+    mesh.setRotationFromMatrix(new T.Matrix4().makeBasis(across,normal,down));
+    mesh.name=part.id;
+    mesh.castShadow=mesh.receiveShadow=true;
+    (part.side==='loggia'?extra:layer).add(mesh);
+  }
+  return {layer,extra,meshes,dispose(){for(const item of [module,brace,texture,material,rim,runner,block])item.dispose();}};
 }

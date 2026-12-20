@@ -1,3 +1,4 @@
+import {timberBay} from '../racking.js';
 import {solarLayout,panelBox,hasPV} from '../solar.js';
 // Building studies use local XYZ + size in mm. The same boxes drive all exports.
 export const families = {
@@ -82,15 +83,28 @@ export function schedule(m) {
 
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 export async function fcstd(m,includeSolar=false) {
-  const {default:Zip}=await import('../vendor/jszip.min.mjs');
-  const zip=new Zip(), parts=solids(m);
+  const parts=solids(m);
   assert(parts.length,'No placed components');
   if(includeSolar&&hasPV(m)){
     const layout=solarLayout(m);
     if(!layout.complete)throw Error('Adjust the roof before exporting the solar layout.');
-    parts.push(...layout.panels.map(panelBox));
+    parts.push(...layout.panels.map(panelBox),...layout.parts.map(panelBox));
     if(new Set(parts.map(c=>c.id)).size!==parts.length)throw Error('Duplicate solar component ID');
   }
+  return freecadBoxes(m.title,parts);
+}
+
+// Standalone module in a flat roof coordinate frame, ready to place in a
+// different roof study. Keep the house and the optional reverse tilt out.
+export function solarBayFile({module_mm,watts,rack}){
+  const bay=timberBay({id:'PV_01',side:'north',origin:[module_mm[1]/2000,0,0],
+    along:[1,0],inward:[0,1],pitch:0,tilt:rack.tilt_deg*Math.PI/180,module_mm,watts,rack});
+  return freecadBoxes('ICHL-150 · landscape adaptation',[bay.panel,...bay.parts].map(panelBox));
+}
+
+async function freecadBoxes(title,parts){
+  const {default:Zip}=await import('../vendor/jszip.min.mjs');
+  const zip=new Zip();
   const data=parts.map(({id,name,world,dimensions,origin,rotation})=>{
     const [x,y,z,w,d,h]=world||[0,0,0,...dimensions];
     const [px,py,pz]=origin||[x,-y-d,z];
@@ -104,7 +118,7 @@ ${lengths}</Properties></Object>`;
   });
   zip.file('Document.xml',`<?xml version="1.0" encoding="UTF-8"?>
 <Document SchemaVersion="4" FileVersion="1">
-<Properties Count="1" TransientCount="0"><Property name="Label" type="App::PropertyString"><String value="${esc(m.title)} · conceptual volumes"/></Property></Properties>
+<Properties Count="1" TransientCount="0"><Property name="Label" type="App::PropertyString"><String value="${esc(title)} · conceptual volumes"/></Property></Properties>
 <Objects Count="${parts.length}" Dependencies="0">
 ${parts.map((c,i)=>'<Object type="Part::Box" Touched="1" name="'+c.id+'" id="'+(i+1)+'" />').join('\n')}
 </Objects><ObjectData Count="${parts.length}">${data.join('\n')}</ObjectData></Document>`);
