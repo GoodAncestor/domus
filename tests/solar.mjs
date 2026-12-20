@@ -5,7 +5,7 @@ import {validate,fcstd,schedule,solarBayFile} from '../js/building.js';
 import {sectionModel} from '../section.js';
 import {takeoff} from '../estimate.js';
 import Zip from '../vendor/jszip.min.mjs';
-import * as T from '../three.module.js';
+import * as T from '../three.module.min.js';
 import {pvMeshes} from '../pv-mesh.js';
 const model=JSON.parse(readFileSync('model/domus.json','utf8'));
 const alt=withLoggia(model,true);

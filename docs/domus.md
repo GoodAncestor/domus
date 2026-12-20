@@ -37,7 +37,7 @@ After updating the reference model run `node scripts/sync_domus.mjs`. The main p
 
 The optional WebGL tour loads the same embedded study as the plan. Move with the arrow keys or the on-screen controls, drag to look around, or select a marked viewpoint. Movement is unconstrained. The unmeasured ground, joinery detail, furniture, railings, conceptual canopy, planting, pool finish and generic solar arc are presentation aids. They do not enter the study or cost sheet. The equipment layer shows placed envelopes. When WebGL is unavailable, use the existing SVG view. The eight AI-generated gallery scenes illustrate possible daily use.
 
-The walkthrough loads the local three.module.js on demand. Preserve THREE-LICENSE.txt when updating it.
+The walkthrough loads the local three.module.min.js (three r170, the minified build from the `three@0.170.0` npm package) on demand. Preserve THREE-LICENSE.txt when updating it.
 
 ### Parts and labor
 

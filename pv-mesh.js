@@ -1,4 +1,4 @@
-import * as T from './three.module.js';
+import * as T from './three.module.min.js';
 import {solarLayout} from './solar.js';
 
 // The same module faces drive the plan, the roof view and the CAD export.
