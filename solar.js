@@ -1,3 +1,4 @@
+import {esc} from './esc.js';
 import {timberBay} from './racking.js';
 import {roofProfile} from './section.js';
 
@@ -141,7 +142,7 @@ export function solarPlan(layout,t=en=>en,uncover=false){
   }
   const inside=rings.at(-1),[cx,cy]=xy(inside[0]),[ex,ey]=xy(inside[2]);
   drawing+=poly(inside,'#d4e8dc','#89aa96');
-  const label=(a,b,txt,size=18)=>'<text x="'+a+'" y="'+b+'" text-anchor="middle" font-size="'+size+'" fill="#19382f" font-family="Arial">'+txt+'</text>';
+  const label=(a,b,txt,size=18)=>'<text x="'+a+'" y="'+b+'" text-anchor="middle" font-size="'+size+'" fill="#19382f" font-family="Arial">'+esc(txt)+'</text>';
   for(const part of layout.parts){
     const c=part.kind==='runner'?'#8e5130':'#f4bc65';
     drawing+=poly(part.corners,c,c);
@@ -157,7 +158,7 @@ export function solarPlan(layout,t=en=>en,uncover=false){
   drawing+=label((cx+ex)/2,(cy+ey)/2+6,t('Courtyard','Patio'),22);
   drawing+=label(314,24,'N ↑')+label(610,288,'E')+label(18,288,t('W','O'))+label(314,555,'S');
   if(layout.counts.loggia)drawing+=label((cx+ex)/2,ey+84,t('Facing south ↓','Hacia el sur ↓'));
-  return '<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+t('Roof solar layout','Plano fotovoltaico')+'" viewBox="0 0 628 568" style="width:100%;display:block">'+drawing+'</svg>';
+  return '<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+esc(t('Roof solar layout','Plano fotovoltaico'))+'" viewBox="0 0 628 568" style="width:100%;display:block">'+drawing+'</svg>';
 }
 export function solarSummary(layout,t=en=>en){
   const {counts:c,kWp,watts,panels,complete}=layout;
@@ -198,8 +199,8 @@ export function rackDetail(layout,t=en=>en){
     const bottom=([u,v])=>[u-p.thick*Math.sin(d)*420,v+p.thick*Math.cos(d)*420];
     return '<polygon points="'+[a,b,bottom(b),bottom(a)].map(p=>p.join(',')).join(' ')+'" fill="'+color+'"/>';
   };
-  const label=(x,y,str)=>'<text x="'+x+'" y="'+y+'" fill="#19382f" font-size="18" font-family="Arial">'+str+'</text>';
-  return '<svg viewBox="0 0 600 225" role="img" aria-label="'+t('Section through one runner','Sección de un larguero')+'">'+
+  const label=(x,y,str)=>'<text x="'+x+'" y="'+y+'" fill="#19382f" font-size="18" font-family="Arial">'+esc(str)+'</text>';
+  return '<svg viewBox="0 0 600 225" role="img" aria-label="'+esc(t('Section through one runner','Sección de un larguero'))+'">'+
     parts.map(p=>shape(p,p.kind==='runner'?'#956044':'#cd874c')).join('')+shape(panel,'#173e60')+
     '<path fill="none" stroke="#4b6055" d="M56 115H106 M540 148V88H492 M273 164V187"/>'+
     label(114,121,t('Rear · 2×4','Trasero · 2×4'))+label(350,81,t('Front · 2×6','Delantero · 2×6'))+

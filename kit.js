@@ -1,3 +1,4 @@
+import {esc} from './esc.js';
 // All dimensions in mm. The native compiler and the elevation use the same primitives.
 export const designs=[
   {id:'arch',name:['Arch','Arco'],params:[
@@ -145,12 +146,12 @@ function illustration(study,say){
     return `<rect x="${x}" y="${y}" width="${a}" height="${b}" fill="${family==='water'?'#3d756f':family==='electrical'?'#447384':'#71654b'}"/>`;
   });
   const sw=w*scale, sh=h*scale, dx=(600-sw)/2,dy=(350-sh)/2+16;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 440" role="img" aria-label="${id}">
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 440" role="img" aria-label="${esc(id)}">
   <g fill="#71654b" stroke="#f5d5a3" stroke-width="${line}" transform="translate(${dx} ${dy}) scale(${scale})">${elements.join('')}</g>
   <g stroke="#f5d5a3" transform="translate(${dx} ${dy+sh+18})"><path d="M0 -6v12M0 0h${sw}m0 -6v12"/></g>
   <g fill="#f5d5a3" text-anchor="middle" font-family="monospace" font-size="16">
   <text x="300" y="${dy+sh+59}">${w} mm</text>
-  <text x="300" y="23">${top?say('PLAN','PLANTA'):say('ELEVATION','ALZADO')} · ${h} mm</text></g></svg>`;
+  <text x="300" y="23">${esc(top?say('PLAN','PLANTA'):say('ELEVATION','ALZADO'))} · ${h} mm</text></g></svg>`;
 }
 export function mountKit(say,onStudy=()=>{}){
   const $=id=>document.getElementById(id);
