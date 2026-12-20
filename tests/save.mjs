@@ -35,9 +35,14 @@ globalThis.fetch=async url=>{if(String(url)===TEAM+'/cdn-cgi/access/certs')retur
 const env={ACCESS_AUD:'aud1',ASSETS:{fetch:()=>new Response('asset')}};
 const call=(path,init={},token)=>worker.fetch(new Request('https://iconic-cad.goodancestor.com'+path,{...init,headers:{...(token?{'cf-access-jwt-assertion':token}:{}),...(init.headers||{})}}),env);
 assert.equal(await (await call('/domus/')).text(),'asset');
-assert.equal((await call('/domus/api/save',{method:'POST',body:'{}'})).status,401);
-assert.equal((await call('/domus/api/save',{method:'POST',body:'{}'},await jwt({...good,email:'someone@gmail.com'}))).status,403);
-const unset=await call('/domus/api/save',{method:'POST',body:'{}'},await jwt(good));
+const same={origin:'https://iconic-cad.goodancestor.com','content-type':'application/json'};
+const post=(headers,token)=>call('/domus/api/save',{method:'POST',body:'{}',headers},token);
+assert.equal((await post(same)).status,401);
+assert.equal((await post(same,await jwt({...good,email:'someone@gmail.com'}))).status,403);
+// Cross-site form posts are refused even with a valid staff token.
+for(const h of [{...same,origin:'https://evil.example'},{...same,'content-type':'text/plain'},{'content-type':'application/json'},{...same,'sec-fetch-site':'cross-site'}])
+  assert.match((await (await post(h,await jwt(good))).json()).error,/from the Domus editor/);
+const unset=await post(same,await jwt(good));
 assert.equal(unset.status,503);
 assert.match((await unset.json()).error,/not set up yet/);
 assert.equal((await call('/domus/api/session',{},await jwt(good))).status,200);

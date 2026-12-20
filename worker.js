@@ -44,6 +44,12 @@ async function session(request, env) {
 }
 
 async function save(request, env) {
+  // A cross-site form can POST here with the visitor's Access cookie. Accept only
+  // same-origin JSON, which a form on another site cannot send.
+  const origin = request.headers.get('origin');
+  if (origin !== new URL(request.url).origin || request.headers.get('sec-fetch-site') === 'cross-site' ||
+      !/^application\/json\b/i.test(request.headers.get('content-type') || ''))
+    throw fail(403, 'Send designs from the Domus editor.');
   const email = await staff(request, env);
   if (!env.GITHUB_APP_ID || !env.GITHUB_APP_PRIVATE_KEY || !env.GITHUB_INSTALLATION_ID)
     throw fail(503, 'Saving to the repository is not set up yet. Your design is saved in this browser and downloaded.');
