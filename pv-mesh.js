@@ -1,5 +1,5 @@
 import * as T from './three.module.js';
-import {solarLayout} from './solar.js';
+import {solarLayout} from './solar.js?v=15';
 
 // The same module faces drive the plan, the roof view and the CAD export.
 export function pvMeshes(model,plane){

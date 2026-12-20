@@ -107,3 +107,32 @@ for(const mesh of pv.meshes){
 }
 pv.dispose();
 console.log('PASS PV roof faces, south-facing loggia, 3D geometry, pricing and rotated FreeCAD solids');
+
+// The default Walk in 3D pose used to uncheck the roof while showing
+// the main array as selected. Exercise the actual viewer controls.
+const {viewer}=await import('../tour.js');
+const buttons=['orbit','solar'].map(pose=>({dataset:{pose},setAttribute(){}}));
+const controls={cover:{checked:false},immersive:{querySelectorAll:q=>q==='[data-pose]'?buttons:[]}};
+globalThis.document.getElementById=id=>controls[id]??={setAttribute(){}};
+globalThis.cancelAnimationFrame=()=>{};
+viewer(model,en=>en);
+controls['solar-mode'].value='main';
+controls.cover.checked=false;
+buttons[0].onclick();
+assert.equal(controls.cover.checked,true);
+assert.equal(controls.storey.value,'all');
+assert.equal(controls.layer.value,'all');
+assert.equal(controls['solar-mode'].value,'main');
+controls.cover.checked=false;
+controls['solar-mode'].value='off';
+buttons[1].onclick();
+assert.equal(controls.cover.checked,true);
+assert.equal(controls['solar-mode'].value,'main');
+const {roofView}=await import('../roof-view.js');
+for(const [m,layout] of [[model,base],[alt,extra]]){
+ const faces=roofView(m,p=>p,16000).filter(p=>p.id);
+ assert.deepEqual(faces.map(f=>f.id),layout.panels.map(p=>p.id));
+ for(const [i,f] of faces.entries())assert.deepEqual(f.points,
+   layout.panels[i].corners.map(([x,y,z])=>[x*1000,y*1000,z*1000+16000]));
+}
+console.log('PASS Orbit and Solar visibility, lightweight and exploded roof placement');

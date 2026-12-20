@@ -1,5 +1,5 @@
-import {roofRings,hasPV} from './solar.js';
-import {pvMeshes} from './pv-mesh.js';
+import {roofRings,hasPV} from './solar.js?v=15';
+import {pvMeshes} from './pv-mesh.js?v=15';
 // Millimetres in XY plan space become metres in Three's XZ plane.
 // Only the measured boxes carry IDs. Landscape and joinery are illustrations.
 import * as T from './three.module.js';

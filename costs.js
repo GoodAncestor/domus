@@ -1,4 +1,4 @@
-import {takeoff,partRows,estimate,empty,parseBook,csv,currencies} from './estimate.js';
+import {takeoff,partRows,estimate,empty,parseBook,csv,currencies} from './estimate.js?v=15';
 
 let book=empty();
 

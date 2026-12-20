@@ -4,7 +4,7 @@ const scenes=[
  ['Under the vines','Bajo las enredaderas','A vine-covered trellis shades the dining table between the kitchen and the fruit trees.','Una enramada da sombra a la mesa del comedor entre la cocina y los árboles frutales.','garden'],
  ['Above the court','Sobre el patio','The upper gallery connects the two apartments and looks out over the courtyard pool.','La galería de la planta alta conecta los dos apartamentos y da al estanque del patio.','gallery'],
  ['An open workshop','Un taller abierto','Wide doors open the workshop to customers on the street. The family entrance is next door.','Las puertas anchas del taller se abren a la calle para recibir a los clientes. Al lado está la entrada de la casa.','street'],
- ['Rooftops at sunset','Los techos al atardecer','The upper roofs have space for solar panels and collectors that supply hot water to the three homes.','La propuesta reserva espacio en las cubiertas para paneles solares y colectores de agua caliente para las tres viviendas.'],
+ ['Rooftops at sunset','Los techos al atardecer','The upper roofs have space for solar panels and collectors that supply hot water to the three homes.','La propuesta reserva espacio en las cubiertas para paneles solares y colectores de agua caliente para las tres viviendas.','solar'],
  ['Dinner by the court','La cena junto al patio','The dining table sits under the gallery, a few steps from the kitchen and the pool.','La mesa queda bajo la galería, a pocos pasos de la cocina y del estanque.','court'],
  ['The house at night','La casa de noche','Light from the upstairs rooms reflects in the pool. Behind the closed street doors, the courtyard stays open to the sky.','Las luces de la planta alta se reflejan en el estanque. Tras las puertas cerradas de la calle, el patio queda a cielo abierto.','court']
 ];
@@ -42,7 +42,7 @@ export function album(t,open){
 }
 export function viewer(model,t){
   const $=id=>document.getElementById(id),dlg=$('immersive');
-  let app,anim;
+  let app,anim,initialPV='main';
   const settings=()=>({section:+$('cut').value,layer:$('layer').value,hour:+$('hour').value,
     lift:+$('separate').value,pv:$('solar-mode').value,roof:$('cover').checked,floor:$('storey').value});
   function stop(){cancelAnimationFrame(anim);$('assemble').setAttribute('aria-pressed','false');}
@@ -57,8 +57,8 @@ export function viewer(model,t){
   function pose(name,hour=13){
     stop();
     $('cut').value=100;$('separate').value=0;$('storey').value='all';$('layer').value='all';
-    if(name==='solar'&&$('solar-mode').value==='off')$('solar-mode').value='main';
-    $('cover').checked=name!=='orbit';$('hour').value=hour;
+    if(name==='solar'&&$('solar-mode').value==='off')$('solar-mode').value=initialPV;
+    $('cover').checked=true;$('hour').value=hour;
     for(const b of dlg.querySelectorAll('[data-pose]'))b.setAttribute('aria-pressed',b.dataset.pose===name);
     draw(name);
   }
@@ -91,14 +91,14 @@ export function viewer(model,t){
   dlg.onclose=()=>{stop();app?.dispose();app=null;$('stage').replaceChildren();};
   return async(name='orbit',hour=13,building=model)=>{
     $('view-edition').textContent=building===model?t('Original','Original'):t('Proposal','Propuesta');
-    $('solar-mode').value=building.basis.power?.solar?.loggia?.enabled?'extra':'main';
+    $('solar-mode').value=initialPV=building.basis.power?.solar?.loggia?.enabled?'extra':'main';
     dlg.showModal();dlg.scrollTop=0;
     $('picked').textContent=t('Loading the model…','Cargando el modelo…');
     const canvas=document.createElement('canvas');canvas.tabIndex=0;
     canvas.setAttribute('aria-label',t('3D house. Use the arrow keys to move and turn.','Casa 3D. Usa las flechas para moverte y girar.'));
     $('stage').replaceChildren(canvas);
     try{
-      const {space}=await import('./space.js?v=6');
+      const {space}=await import('./space.js?v=15');
       if(!dlg.open||!canvas.isConnected)return;
       app=space(canvas,building,$('picked'),t);
       pose(name,hour);canvas.focus({preventScroll:true});

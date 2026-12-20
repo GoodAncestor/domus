@@ -1,10 +1,11 @@
-import {rackDetail,solarLayout,solarPlan,solarSummary,withLoggia} from './solar.js';
+import {roofView} from './roof-view.js?v=15';
+import {rackDetail,solarLayout,solarPlan,solarSummary,withLoggia} from './solar.js?v=15';
 import {openingDemo} from './aperture.js';
 import {sectionControls,sectionModel,elevation} from './section.js';
 import {mountKit} from './kit.js?v=6';
-import {album,viewer} from './tour.js?v=13';
+import {album,viewer} from './tour.js?v=15';
 import {mountRevision} from './redline.js?v=13';
-import {openCosts} from './costs.js?v=5';
+import {openCosts} from './costs.js?v=15';
 const $=id=>document.getElementById(id);
 let es=new URLSearchParams(location.search).get('lang')==='es';
 const say=(en,spanish)=>es?spanish:en;
@@ -79,6 +80,9 @@ function axon(){
     const depth=points.reduce((sum,p)=>sum+p[2],0)/8;
     shapes.push({depth,points,faces,color:obj.family==='wall'?'#b8a488':colors[obj.family]});
   }
+  const roof=$('axon-cover').checked?roofView(variant||model,([x,y,z])=>
+    [x*c+y*s,(y*c-x*s)*.52-z*.85],lift):[];
+  for(const face of roof)bounds.push(...face.points);
   const X=bounds.map(p=>p[0]),Y=bounds.map(p=>p[1]),x=Math.min(...X),y=Math.min(...Y);
   const sheet=svg('svg',{viewBox:[x-1000,y-1000,Math.max(...X)-x+2000,Math.max(...Y)-y+2000].join(' ')});
   for(const part of shapes.sort((a,b)=>a.depth-b.depth)){
@@ -86,8 +90,13 @@ function axon(){
       points:ids.map(i=>part.points[i].slice(0,2).join(',')).join(' '),fill:part.color,
       stroke:'#544b37','stroke-width':15,opacity:[.74,.88,1][j]})));
   }
+  for(const {points,fill,stroke,width,id} of roof){
+    sheet.append(svg('polygon',{points:points.map(p=>p.join(',')).join(' '),fill,stroke,'stroke-width':width,
+      ...(id?{'data-pv':id}:{})}));
+  }
   $('drawing').replaceChildren(sheet);
-  $('scale').textContent=say('Concept volumes · roof omitted','Volúmenes conceptuales · sin cubierta');
+  $('scale').textContent=roof.length?roof.filter(p=>p.id).length+say(' solar panels',' paneles solares'):
+    say('Interior · roof hidden','Interior · sin cubierta');
 }
 function show(n){
   current=(n+steps.length)%steps.length;
@@ -114,11 +123,14 @@ const openView=viewer(model,say);
 const scenes=album(say,openView);
 const study=mountRevision(model,say,openView,openCosts);
 const paintOpening=openingDemo(model,say);
-document.querySelectorAll('[data-walk]').forEach(b=>b.onclick=()=>openView());
+document.querySelectorAll('[data-walk]').forEach(b=>b.onclick=()=>openView('orbit',13,activeHouse()));
 $('estimate').onclick=()=>openCosts(model,say);
 $('price-part').onclick=()=>openCosts(model,say,selectedStudy);
 const heights={...model.basis.section};
 let variant;
+function activeHouse(){
+  return $('loggia').checked||Object.keys(heights).some(k=>heights[k]!==model.basis.section[k])?variant:model;
+}
 function paintSolar(){
   variant=withLoggia(variant,$('loggia').checked);
   const layout=solarLayout(variant);
@@ -127,10 +139,11 @@ function paintSolar(){
   $('pv-summary').textContent=solarSummary(layout,say);
   $('pv-editor').href='./building.html?'+new URLSearchParams({case:'section',...heights,solar:Number(layout.extra)});
   $('pv-cost').disabled=!layout.complete;
+  if(steps[current][0]===2)axon();
 }
 $('pv-bare').onchange=paintSolar;
 $('pv-single').onclick=async()=>{
-  const {solarBayFile}=await import('./js/building.js');
+  const {solarBayFile}=await import('./js/building.js?v=15');
   const bytes=await solarBayFile(variant.basis.power.solar);
   const link=document.createElement('a');
   link.href=URL.createObjectURL(new Blob([bytes],{type:'application/octet-stream'}));
@@ -169,6 +182,7 @@ function language(){
 }
 $('lang').onclick=()=>{es=!es;language();const u=new URL(location.href);u.searchParams.set('lang',es?'es':'en');history.replaceState(null,'',u);};
 $('prev').onclick=()=>show(current-1);$('next').onclick=()=>show(current+1);
+$('axon-cover').onchange=axon;
 $('angle').oninput=$('lift').oninput=axon;
 document.querySelectorAll('[data-floor]').forEach(b=>b.onclick=()=>show([0,4,7][b.dataset.floor]));
 document.querySelectorAll('.sliders input').forEach(el=>el.oninput=water);
@@ -176,6 +190,10 @@ document.querySelectorAll('[data-area]').forEach(b=>b.onclick=()=>{$('area').val
 $('reset').onclick=()=>{document.querySelectorAll('.sliders input').forEach(el=>el.value=el.defaultValue);water();};
 language();
 function revealStudy(){
+  if(location.hash==='#solar-3d'){
+    if(!$('immersive').open)openView('solar',13,activeHouse());
+    return;
+  }
   const target=document.getElementById(location.hash.slice(1));
   const chapter=target?.closest('.chapter-tool');
   if(!chapter)return;

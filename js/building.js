@@ -1,5 +1,5 @@
 import {timberBay} from '../racking.js';
-import {solarLayout,panelBox,hasPV} from '../solar.js';
+import {solarLayout,panelBox,hasPV} from '../solar.js?v=15';
 // Building studies use local XYZ + size in mm. The same boxes drive all exports.
 export const families = {
   wall:'#354958', door:'#c67935', window:'#57aeca', garage:'#ce8d55', hatch:'#8b637b',

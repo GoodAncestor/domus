@@ -1,8 +1,9 @@
-import {solarLayout,solarPlan,solarSummary,hasPV,withLoggia} from '../solar.js';
-import {mountVersions,historyOf} from './variations.js';
+import {roofView} from '../roof-view.js?v=15';
+import {solarLayout,solarPlan,solarSummary,hasPV,withLoggia} from '../solar.js?v=15';
+import {mountVersions,historyOf} from './variations.js?v=15';
 import {context,base,repo,complete,site} from '../brief.js';
 import {sectionModel,sectionFields,sectionControls,elevation,initialSection,checkSection} from '../section.js';
-import {stageStudy,families,validate,solids,check,propose,schedule,fcstd} from './building.js?v=3';
+import {stageStudy,families,validate,solids,check,propose,schedule,fcstd} from './building.js?v=15';
 
 const $=id=>document.getElementById(id);
 let previewVersion=0;
@@ -101,6 +102,21 @@ function draw(){
       const [x,y,w,h]=z.rect;
       el('text',{x:ox+x+w/2,y:oy+y+h/2,'font-size':Math.min(505,w*1.55/z.name.length),
         'font-family':'sans-serif','text-anchor':'middle',fill:z.name==='Court'?'#fff':'#182f36','font-weight':600,'pointer-events':'none'},z.name);
+    }
+  }
+  const pv=iso&&hasPV(model)&&model.components.find(c=>c.id==='L2_pv');
+  $('roof-layer').hidden=!pv;
+  if(pv&&$('iso-cover').checked){
+    const active=selected===pv.id;
+    for(const {points,fill,stroke,width,id} of roofView(model,project,16000)){
+      coords.push(...points);
+      const panel=el('polygon',{points:points.map(p=>p.join(',')).join(' '),fill,
+        stroke:id&&active?'#ff763e':stroke,'stroke-width':id&&active?80:width,
+        opacity:matches(pv)?1:.1,...(id?{'data-id':pv.id,'data-pv':id}:{'pointer-events':'none'})});
+      if(id){
+        const title=document.createElementNS(svg.namespaceURI,'title');
+        title.textContent=id+' · '+model.basis.power.solar.watts+' W';panel.append(title);
+      }
     }
   }
   const xs=coords.map(p=>p[0]), ys=coords.map(p=>p[1]), x=Math.min(...xs), y=Math.min(...ys);
@@ -256,6 +272,7 @@ function init(m){
   document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;selected=null;render();});
   $('align').onclick=()=>align($('offset').valueAsNumber);
   $('facade').onclick=()=>align(14401.8);$('kitchen').onclick=()=>align(11379.2);
+  $('iso-cover').onchange=draw;
   $('filter').onchange=$('search').oninput=render;
   $('list').onchange=()=>choose($('list').value);
   $('view').onclick=e=>{if(e.target.dataset.id){$('search').value='';$('filter').value='';choose(e.target.dataset.id);}};
@@ -320,7 +337,7 @@ function init(m){
     $('message').textContent='Open and recompute in FreeCAD to generate the parametric solids.';}catch(e){error(e);}};
   $('budget').onclick=async()=>{
     try{
-      const {openCosts}=await import('../costs.js');
+      const {openCosts}=await import('../costs.js?v=15');
       openCosts(model);
     }catch{error(new Error('Cost worksheet unavailable. Serve the landing directory at /about/.'));}
   };
