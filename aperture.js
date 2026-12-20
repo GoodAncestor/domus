@@ -1,3 +1,4 @@
+import {esc} from './esc.js';
 import {defaults,revise} from './openings.js';
 import {previewLink} from './brief.js';
 export function openingDemo(model,t){
@@ -10,9 +11,9 @@ export function openingDemo(model,t){
     const x=left[4],w=head[4],h=head[2],wall=x+w+right[4],top=left[5]-h;
     const m=n=>(n/1000).toLocaleString(t('en-US','es-DO'),{maximumFractionDigits:3})+' m';
     const change=portal===3000;
-    const lines=(a,b,n)=>'<path d="M'+a+' 4630H'+b+'M'+a+' 4470v320M'+b+' 4470v320" stroke="#f6d59e" stroke-width="12"/><text x="'+((a+b)/2)+'" y="4950" fill="#fff9e9" text-anchor="middle" font-family="Georgia" font-size="215">'+m(n)+'</text>';
+    const lines=(a,b,n)=>'<path d="M'+a+' 4630H'+b+'M'+a+' 4470v320M'+b+' 4470v320" stroke="#f6d59e" stroke-width="12"/><text x="'+((a+b)/2)+'" y="4950" fill="#fff9e9" text-anchor="middle" font-family="Georgia" font-size="215">'+esc(m(n))+'</text>';
     const shelf=(a)=>[0,1,2,3].map(i=>'<rect x="'+a+'" y="'+(2310+i*455)+'" width="1230" height="58" fill="#965334"/>').join('');
-    $('opening-drawing').innerHTML=`<svg viewBox="-260 -300 7073.2 5520" role="img" aria-label="${t('Kitchen elevation','Alzado de la cocina')} · ${m(x)} / ${m(w)} / ${m(right[4])}">
+    $('opening-drawing').innerHTML=`<svg viewBox="-260 -300 7073.2 5520" role="img" aria-label="${esc(`${t('Kitchen elevation','Alzado de la cocina')} · ${m(x)} / ${m(w)} / ${m(right[4])}`)}">
     <defs><pattern id="plaster" width="95" height="95" patternUnits="userSpaceOnUse"><circle r="7" cx="8" cy="11" fill="#a77857" opacity=".3"/></pattern></defs>
     <rect width="${wall}" height="${left[5]}" fill="#eddfbf"/>
     <rect width="${wall}" height="${left[5]}" fill="url(#plaster)"/>

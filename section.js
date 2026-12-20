@@ -1,3 +1,4 @@
+import {esc} from './esc.js';
 // Feet in the design brief, millimetres in the building model. The 2 ft
 // difference is a coordination zone, never a design thickness for a slab.
 export const sectionFields=[
@@ -72,11 +73,11 @@ export function elevation(p,t=en=>en){
   const {run,fall,split,direct}=roofProfile(p);
   const bend=split?'L'+(118+367*run/runs[0])+' '+(peak+scale*fall):'';
   const roof='M118 '+peak+bend+'L485 '+low;
-  const text=(x,y,s,c='#19382f',size=18)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-family="Arial,sans-serif" fill="'+c+'" font-size="'+size+'">'+s+'</text>';
+  const text=(x,y,s,c='#19382f',size=18)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-family="Arial,sans-serif" fill="'+c+'" font-size="'+size+'">'+esc(s)+'</text>';
   const rect=(x,y,w,h,c)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'"/>';
   const dimension=(x,y,v)=>rect(x-30,y-17,60,25,'#fffaf0')+text(x,y+1,v+'′');
   const tank=(x,w,h)=>'<rect x="'+x+'" y="'+(floor-h)+'" width="'+w+'" height="'+h+'" rx="10" fill="#347973"/>'+rect(x+8,floor-h-4,w-16,5,'#19382f')+rect(x+5,floor-h+10,w-10,3,'#8cc6bc');
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 486" role="img" aria-label="${t('Concept section through the tank room','Corte conceptual de la sala de tanques')}" style="display:block;width:100%">
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 486" role="img" aria-label="${esc(t('Concept section through the tank room','Corte conceptual de la sala de tanques'))}" style="display:block;width:100%">
   ${rect(0,0,620,486,'#fffaf0')}
   <path d="${roof}V${floor}H118Z" fill="#f4ecd9"/>
   ${rect(118,floor,367,beam-floor,'#ad906d')}${rect(91,floor,410,.5*scale,'#354b4e')}
