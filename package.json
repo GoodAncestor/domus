@@ -1,0 +1,9 @@
+{
+  "name": "domus",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node tests/building.mjs && node tests/building_variations.mjs && node tests/site.mjs && node tests/solar.mjs && node tests/earth.mjs",
+    "stage": "node scripts/stage.mjs"
+  }
+}

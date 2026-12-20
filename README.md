@@ -1,0 +1,29 @@
+# Domus
+
+An open-source courtyard house for the Caribbean. Andrew Malone designed the house and wrote the 2016 essay and 2025 Good Ancestor article. Good Ancestor Foundation funded the project through a grant. Cameron Colby Thomson built Iconic CAD v2 and created the digital models of Domus, website, walkthrough and AI-assisted architectural illustrations.
+
+## Explore
+
+Serve this directory over HTTP, for example with `python3 -m http.server 8000`. Start at [the house](index.html), [the design workshop](design/index.html), [the archive](versions/index.html), or [the editor](building.html). No application server or model-provider account is required. The workshop returns previews locally. It sends no requests to an LLM. The team page embeds the foundation’s existing Google Form. Public history uses read-only GitHub requests and keeps the original milestones available offline.
+
+## Project boundaries
+
+GoodAncestor/domus owns the design, source data, illustrations, studies, published variants and site. Its current static editor includes a compatible snapshot of the Iconic CAD building tools. Preserve compatibility with the upstream software. Design submissions belong here alone. Other houses and OSE projects should maintain their own repositories.
+
+The canonical model is [model/domus.json](model/domus.json). The three-opening study is Andrew’s proposed revision. It remains separate pending a design decision. The archived import commit in brief.js records the original provenance. All new work starts from the current revision of this repository. [Earlier history](history/source.json) and [model notes](docs/domus.md) describe the reconstruction. Keep private source drawings, underlays and quotes out of public files.
+
+## Assistant and maintainer workflow
+
+Follow the contribution instructions in [brief.js](brief.js). Ask the designer which plan to change. Prepare a private preview. Confirm their exact public submission and credit before using authorized project tools. If access is unavailable, provide a portable design for review. Never ask the designer for credentials or merge on their behalf.
+
+- For a new variation run `node scripts/register.mjs <slug> <downloaded-file>` on a working branch. Review the model for private data first. The command checks the geometry and parent history, writes the model and registers the design. Translate the second name and caption in versions/catalog.json. For a subsequent revision keep its path and preserve every earlier record.
+- For changes to the reference house, record Andrew’s decision, update the model and dependent studies, regenerate the FreeCAD export and preserve earlier design IDs. Keep the archive’s earlier geometry available. See the model notes.
+- Run `node scripts/sync_domus.mjs` followed by `npm test` with Node 22 or newer. No dependencies to install. Review the plan, walk, costs and export. Provide the change summary, parent, before and after, credits, and actual test results in a pull request to GoodAncestor/domus. Use a fork if needed. The team reviews publication separately.
+
+## Hosting
+
+The static site can be served at the repository root or a directory such as /domus/. For the existing public address use a separate Cloudflare static assets deployment. Run `node scripts/stage.mjs` in a clean checkout and preview the dist directory over HTTP at /domus/. The included wrangler.toml scopes deployment to the Domus paths only. Verify the zone and routes before activation. Keep the previous site available until the production paths and old links have been checked. Removing the two new routes restores the existing proxy. Deployments require access to the domain. No secrets are part of this project.
+
+## Credits and licenses
+
+See [AUTHORS.md](AUTHORS.md) for the original Iconic CAD software credits, [LICENSE](LICENSE) for its AGPL terms and [THREE-LICENSE.txt](THREE-LICENSE.txt) for Three.js. JSZip retains its bundled notices. The original drawings are excluded.

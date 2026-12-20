@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 594">
+<defs>
+ <clipPath id="vault"><path d="M0 594V315C0 -98 680 -98 680 315V594Z"/></clipPath>
+ <pattern id="brick" width="52" height="24" patternUnits="userSpaceOnUse"><rect width="52" height="24" fill="#bc663e"/><path d="M0 0H52M0 12H52M8 0V12M34 12V24" stroke="#f9d8a9" stroke-width="1.6"/><path d="M10 3H32M35 16h10" stroke="#ad5935"/></pattern>
+ <pattern id="soil" width="55" height="39" patternUnits="userSpaceOnUse"><path d="M2 5h7m15 9h2m6 15h10m8-19h3M4 31h4" stroke="#8b523b" stroke-width="2" opacity=".55"/></pattern>
+ <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 7L7 0" stroke="#715543"/></pattern>
+ <pattern id="water" width="60" height="13" patternUnits="userSpaceOnUse"><path d="M0 4q15-5 30 0t30 0" stroke="#d2ece4" fill="none"/></pattern>
+ <pattern id="rain" width="27" height="74" patternUnits="userSpaceOnUse"><path d="M13 1v32M0 41v24" stroke="#43818b" opacity=".6"/></pattern>
+ <g id="wing" stroke="#553d30" stroke-width="2">
+ <path fill="#e5b474" d="M0 195L175 257V408H0Z"/>
+ <path fill="#654337" d="M66 406v-62a39 39 0 0 1 78 0v62"/>
+ <path fill="#f4dec0" d="M0 273H191v133h-30v-62a56 56 0 0 0-112 0v62H0Z"/>
+ <path fill="url(#brick)" d="M0 164H54V401H0zM157 285h37v116h-37z"/>
+ <path fill="#e7c591" d="M150 272h51v14h-51zM150 385h51v19h-51z"/>
+ <path fill="#f8e6c9" d="M0 181l228 77-6 13L0 196z"/>
+ <path fill="#9e492e" d="M0 164l233 81-4 14L0 181Z"/>
+ <path d="M0 174l229 80" stroke-dasharray="4 8" stroke="#e5ac73" stroke-width="8"/>
+ <path d="M193 273h42v8h-42zM0 396h56v10H0" fill="#ad8657"/>
+ <path d="M0 404H211v13H0zm0 13h71v23H0zm139 0h73v23h-73z" fill="#f6d9ac"/>
+ <path d="M0 404H211v13H0zm0 13h71v23H0zm139 0h73v23h-73z" fill="url(#hatch)"/>
+ </g>
+ <g id="plant" fill="#315747"><path d="M0 0Q-32-5-47-49Q-14-44 0 0Q-18-59 2-82Q22-41 0 0Q10-50 45-60Q41-29 0 0Z"/><path d="M0 0Q-43-1-59-23Q-26-26 0 0Q37-36 56-30Q31-4 0 0Z" fill="#768143"/></g>
+</defs>
+<g clip-path="url(#vault)">
+ <rect width="680" height="594" fill="#efe5ca"/><circle cx="469" cy="133" r="64" fill="#eab16a"/>
+ <path fill="#ddd2b6" d="M0 303L132 170l98 86 21-19 44 34 81-73 34 26 172-62 98 91v153H0Z"/>
+ <path fill="#c4c1a3" d="M0 296l178-76 103 96 132-66 83 19 184-79v224H0Z"/>
+ <path fill="url(#rain)" d="M0 0h680v376H0z"/>
+ <path fill="#bf8055" d="M0 403H680V594H0Z"/><path fill="#d39c6d" d="M0 465Q186 425 363 452T680 443v66q-205 30-351 0T0 529Z"/>
+ <path fill="url(#soil)" d="M0 405H680V594H0Z"/>
+ <use href="#wing"/><use href="#wing" transform="translate(680) scale(-1 1)"/>
+ <use href="#plant" transform="translate(242 401) scale(.65)"/><use href="#plant" transform="translate(436 401) scale(.59)"/>
+ <g stroke="#5e4836" stroke-width="2"><path fill="#f6d9ac" d="M268 429h144v134H268z"/><path fill="url(#hatch)" d="M268 429h144v134H268z"/><path fill="#f8eed7" d="M280 441h120v110H280z"/><path fill="#efcf9f" d="M263 392h154v18H263z"/></g>
+ <path d="M270 391h140v9H270zm64 9h12v46h-12zM280 464h120v86H280z" fill="#427e86"/>
+ <path fill="url(#water)" d="M280 464h120v86H280z"/>
+ <path d="M230 263v61q0 16 16 16h56v43m148-120v61q0 16-16 16h-56v43" fill="none" stroke="#37717a" stroke-dasharray="6 5" stroke-width="3"/>
+ <path fill="#37717a" d="M294 376h16l-8 12zM370 376h16l-8 12z"/>
+ <g fill="none" stroke="#fff1cb" stroke-width="3"><path d="M249 517H210Q175 517 175 479V353" stroke-dasharray="7 5"/><path d="M166 365l9-14 9 14"/></g>
+</g></svg>

@@ -1,0 +1,11 @@
+name = "goodancestor-domus"
+compatibility_date = "2025-09-01"
+workers_dev = false
+routes = [
+  { pattern = "iconic-cad.goodancestor.com/domus/*", zone_name = "goodancestor.com" },
+  { pattern = "iconic-cad.goodancestor.com/domus", zone_name = "goodancestor.com" }
+]
+
+[assets]
+directory = "./dist"
+html_handling = "auto-trailing-slash"

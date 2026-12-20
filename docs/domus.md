@@ -1,0 +1,88 @@
+# Open Source Domus
+
+Serve the repository root over HTTP and open [the building study](../building.html). The [model](../model/domus.json) is the source for the floor plans, exploded projection, component schedule and parametric FreeCAD boxes. Use **Save model** to preserve changes. All processing happens locally.
+
+## What the study represents
+
+The two plans were reconstructed from the dimensioned December 2026 sheet. Coordinates are local millimetres, increasing right and down from each plan's top left corner. A component box is [x, y, z, width, depth, height]. The level origin translates it to world space. FreeCAD reverses the Y axis. Zones are label positions, independent of the solids. Compass-like identifiers refer to sheet directions only. The project was grant-funded by Good Ancestor Foundation. Cameron Colby Thomson developed the site, interactive model and AI-assisted architectural illustrations. Private source drawings and renderings are excluded.
+
+- L1 measures 124 ft 9 in by 65 ft including the garden. L2 spans 82 ft 6 in by 65 ft including both balconies. These rectangles are not habitable area figures.
+- The initial 567 in offset aligns the front walls and the garage partition with the upper return. Aligning the plant room with the kitchen wall gives 448 in. Obtain a common grid or a section before fixing the translation. The top edges coincide by assumption.
+- The section uses the requested 16 ft finished floor spacing and roughly 14 ft clear. The 6 in deck, opening heights and 12 ft court roof edge are assumptions. Some aperture widths, placements, partitions and service volumes are approximate. An opening volume marks reserved space. It is not masonry. Four full-height columns follow the annotation. The standalone ground sheet also contains other column symbols. The roof, staircase geometry, details, support, piping and conductor routes need further drawings.
+- Service intent follows the water Rev A, hot water Rev C and power A.1 briefs. Keep the three independent hot water sets separate. Resolve the greywater label, seven condenser symbols versus six bedroom units, roof catchment and the 5 ft balcony versus 1.5 m note. Confirm L2 tank loads and their supports. Placed equipment is conceptual. Unlocated items remain schedule-only.
+
+**Export scope.** FreeCAD output contains editable Part::Box objects, including opening and equipment envelopes. Recompute on opening to generate shapes. Check the schedule for unplaced items. SVG excludes source raster images. The extent overlap check catches intersecting boxes at a tolerance of 0.1 mm. It does not assess structural adequacy, headroom, connections or accessibility. This study has no construction pricing or fabrication release.
+
+## Editing and future revisions
+
+Choose an object in plan or in the component list. Part JSON exports the selected object, level and source for reuse. For an unplaced item, fill all six fields before proposing placement. When exporting a brief for an unplaced item, the context includes the entire floor. Edit local dimensions, review and apply, or download an **LLM brief**. It contains the selected geometry, nearby components and a proposed response format. Send only material approved for the chosen model. No provider, account or network inference is built in. Paste plain JSON into the review area. Each edit requires an existing ID, the exact before box (null for a first placement), a new box and a reason. Use one change set for dependent edits. The editor checks all edits before applying any and reports proposed overlaps. Review the result and undo as needed. The source revision identifies the input set, not a unique hash of each working copy.
+
+On receiving more drawings, preserve the old JSON, record the source revision, keep IDs for unchanged parts and compare changed geometry against the local working copy. Resolve coordinate differences before combining edits. New parts and sources belong in the JSON source. Assign a unique ID, level, source key, family and name. Omit box if location is unknown. Update fixture counts and tests when the source changes. Existing boxes can be revised through the review tool. Native CAD import and automatic source synchronization are future work.
+
+The panel editor retains its own layout contract. It rejects study files before clearing a design. Both workspaces can display local .icref files. Use Plan reference in the panel editor or Load underlay here. The private file is JSON with schema iconic.reference/0.1, units mm and two planes, each with id L1 or L2, x_mm, y_mm, w_mm, h_mm and png (a PNG data URL). The building study uses its own active origins. The panel canvas uses the file offsets. The reference is transient and excluded from exports.
+
+## Verification
+
+Run `npm test`. Check the three public entry points on a static HTTP server. For an independent geometry check, open the downloaded FCStd in FreeCAD, recompute, compare each named box with the model and save a copy to persist its generated shapes.
+
+## Public tour and component studies
+
+The [Domus page](https://iconic-cad.goodancestor.com/domus/) tells the story in English and Spanish, with an annotated plan, an exploded model and a water budget. The original design engineer, Andrew Malone, wrote both the 2016 account and [the 2025 Good Ancestor article](https://goodancestor.com/open-source-urban-housing-for-the-caribbean-using-roman-inspired-design/). The architectural images are original AI concept illustrations. The plan and volumes come from the reconstruction. Do not infer dimensions from the illustrations.
+
+The nine geometric studies in [kit.js](../kit.js) produce parameter JSON, an SVG elevation or plan, and a FreeCAD macro. A study opens next to the house in a fresh workbench. To add it to an edited document use Open JSON on its exported study file. Undo removes the staged group. The main workbench shows a rectangular envelope for the arch. The macro cuts the exact curved opening. The balcony sketch includes only the front rail. These studies exclude structural sizing, reinforcement, joints, hardware, drainage, electrical design and engineering approval.
+
+After updating the reference model run `node scripts/sync_domus.mjs`. The main page, workshop and CAD editor all embed the same geometry. Regenerate the FreeCAD file, recheck the tour stops and update counts and source metadata.
+
+### Walkthrough
+
+The optional WebGL tour loads the same embedded study as the plan. Move with the arrow keys or the on-screen controls, drag to look around, or select a marked viewpoint. Movement is unconstrained. The unmeasured ground, joinery detail, furniture, railings, conceptual canopy, planting, pool finish and generic solar arc are presentation aids. They do not enter the study or cost sheet. The equipment layer shows placed envelopes. When WebGL is unavailable, use the existing SVG view. The eight AI-generated gallery scenes illustrate possible daily use.
+
+The walkthrough loads the local three.module.js on demand. Preserve THREE-LICENSE.txt when updating it.
+
+### Parts and labor
+
+Open the cost worksheet from the landing page or the CAD editor. In the editor the worksheet reads current accepted geometry. Volumes use net boxes in cubic metres. Equipment and opening assemblies use unit counts, including unplaced equipment. Staged studies remain alternatives and are excluded from the house. Price a single study from the library. The arch quantity subtracts its opening. Joists and frames use linear metres. The roof part, environment, annotations and conceptual canopy are independent of the main model.
+
+Enter parts cost per unit, person-hours per unit and labor cost per hour. Each measured line uses quantity × parts price × (1 + waste fraction). Each assembly uses quantity × parts price. Labor uses quantity × hours per unit × wage. Known parts and labor are rounded to cents per line. Contingency applies once to their sum. A blank is unknown. Zero explicitly waives that input. A partially priced line contributes known costs and stays flagged. Sample prices are fictional. Currency selection changes the accounting unit without conversion.
+
+Use custom rows for additional whole-house work and separate quotes. Export a CSV snapshot for review, or save a domus.rates/1 file for a future version. Rates and custom work stay in memory until reload. Reload a rates file separately after opening a model. Prices are never sent to a service or included in the public reconstruction. Check drawings, scope, duplicated or omitted work and local supplier quotes before using totals.
+
+### Study 02 · floor heights and tank slab
+
+[Explore the section](https://iconic-cad.goodancestor.com/domus/#section) or [edit heights in CAD](../building.html?case=section). The section controls use feet in quarter-foot increments. Preview, apply locally, undo or save a new model. The upper datum is +4876.8 mm, the ground soffit target is +4267.2 mm. The remaining 609.6 mm is an allowance for floor structure and services, including the provisional 152.4 mm deck. The upper outside peak is another 16 ft above L2. The low edge facing the court starts at an unconfirmed 12 ft above L2. Wall heads and piers follow the section. Openings, sills and equipment keep their sizes. The rectangular CAD envelopes use the high line for outer walls and the low line for internal walls. Only the walkthrough shows the sloping roof. Fills above partitions, frame, roof, connections and foundations are outside the takeoff. The earlier 10 ft study is preserved in the repository history.
+
+The annotated combined sheet places two tank symbols in the upper services room, with pumps on the left and filters on the right. The provisional mapping puts potable water in the upper central position and non-potable rainwater in the west position labelled grey water. Confirm this mapping against the plumbing design. No greywater reuse is modeled. The section projects the tanks at different depths. The concrete columns and beams are design intent only. The support grid and design for filled tanks require structural review. With fronts aligned, the upper service wall sits 3022.6 mm east of the kitchen wall. Aligning those walls creates six overlaps with the two eastern court piers. Obtain common grid dimensions before assigning supports.
+
+The roof study measures from the outer walls to the gallery opening, excluding balcony overhangs. Runs are 16 ft 6 in west, 22 ft 8 in north and south, and 27 ft 4 in east. A continuous 4:12 would put these three edge heights at 10 ft 6 in, about 8 ft 5 in and about 6 ft 11 in above L2. To keep both selected heights, the provisional transition uses a 4:12 slope for the first 9 ft of horizontal run (3 ft drop), then a shallower plane to the court. The 75% drop fraction is illustrative. Selecting zero or a pitch no steeper than the steepest direct slope uses one plane per side. The roof skin is a visual study only. Roof material, drainage, wind design and waterproofing at transitions need review.
+
+### Study 01 · office and kitchen
+
+Open [the plan comparison](https://iconic-cad.goodancestor.com/domus/#revision) or [preview the three edits](../building.html?case=openings). The red marks are a schematic redraw of a design request. Andrew Malone proposes these changes for permanent adoption in the primary design. Until accepted, this is a proposal against the published model. The new west door opens from the L1 office to the outside courtyard. Its north and south jambs, height and width mirror the retained inside door (`L1_office_bath_o0`). Custom widths keep the north jamb fixed. Kitchen option 1 follows rendering 7. Two equal returns and a flat head frame the view of the island and hatch from the inner courtyard. The dark trim is illustrative and excluded from quantities. The north kitchen opening faces the dining doorway. The west kitchen hatch stays.
+
+The office opening matches the modeled 863.6 mm (34 inch) width. Kitchen widths of 3400 and 2032 mm remain estimates. Head heights are 2133.6, 2438.4 and 2133.6 mm. Confirm handing and dimensions. The plan cuts at 1200 mm and shows illustrative mirrored swings. The office door is a volume reservation in CAD. The two passages are voids. The blocks above them reserve space without specifying structural supports. Have the wall loads, services and circulation reviewed before any site work.
+
+The AI brief describes these constraints. An assistant returns a preview link or, on request, a file for the editor. Widths can be set independently, with zero to omit a change. Enter whole millimetres for the kitchen and up to one decimal place for the office. The workbench checks revision, unchanged reference walls, dimensions and box intersections before enabling explicit local application. Use Undo or save a separate file. This example has no model API call. The cost comparison prices the changed new-build scope with a single rate sheet. Demolition, support, rescheduling and changes to finishes need separate quotes.
+
+## Working with the design
+
+Start with the [illustrated tutorial](https://iconic-cad.goodancestor.com/domus/design/). The three widths generate clickable previews. For other changes use a current component or complete model brief. The developer brief includes repository paths, tests and handoff instructions. The assistant has no implied permission to publish or change the primary design.
+
+### Save a design or continue its history
+
+Use Save variation in the building editor. Each save downloads a complete model with an iconic.lineage/1 record and attempts to keep an independent browser copy. Each record has its own ID, parent, author credit, UTC time, note and either branch or revision status. A new variation retains the earlier history. Previous geometry is available in the individual saved files or on the same browser if storage is available. A download contains the current geometry and earlier notes, without the private reference overlay or pricing workbook. Review your notes, attributions and any imported data before sharing. Imported histories are author supplied. A Git commit is the record of publication.
+
+### Sharing and review
+
+Choose the reference house, the parent variation or an independent design. Download the sharing brief for your assistant. It contains your model, credits and history. Only share information intended for the recipient. If your assistant cannot submit the proposal, [contact the team](../team/#contact) to arrange a transfer.
+
+The agent instructions in [brief.js](../brief.js) target GoodAncestor/domus. The file model/domus.json is the reference design. Andrew Malone reviews changes to that design. Each accepted variation has its own versions/&lt;slug&gt;.json file, stable address and dated history. Use the registration utility described in the README for new variants. Retain a variant’s path for future revisions. The pre-migration commits in history/source.json document the original reconstruction and studies.
+
+### Build from modules
+
+The [module layout tool](https://iconic-cad.goodancestor.com/domus/design/#modules) starts from an independent plan. Choose up to 30 modules, set their dimensions and place each one by its minimum X, Y and Z after rotation. The diagram marks the latest addition in terracotta. Positions use millimetres. The editor opens the assembly as a new study with a blank upper floor. Kit envelopes use simplified geometry and stay out of whole-house pricing. Use the component library for individual costs. Save a variation for subsequent geometry changes. The OSE panel editor remains available separately.
+
+## Site preparation and solar options
+
+The site-prep calculator reads the reference model via scripts/sync_domus.mjs. It compares gross wall boxes with finished masonry yield measured per cubic metre of undisturbed suitable soil. The example cut, reserve, suitability and yield are illustrative. Substitute measured values and confirm infill eligibility locally. Extra on-site uses are credited in both cost scenarios. Only the difference in haul volume earns an avoided disposal credit.
+
+The roof study uses basis.power.solar. The reference overlay follows the east, west and north roofs. The optional row over the courtyard walkway faces south. The count, module rating and loggia tilt are study assumptions. Regenerate the solar export through the editor for rotated panel geometry. The original FreeCAD file remains the architectural baseline.
