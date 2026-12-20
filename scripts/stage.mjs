@@ -19,4 +19,6 @@ for(const path of readdirSync(root)){
   if(dirs.includes(path)||/\.(html|js|css|jpg|svg|FCStd|txt)$/.test(path)||['AUTHORS.md','LICENSE'].includes(path))
     cpSync(new URL(path,root),new URL(path,out),{recursive:true});
 }
+// Keep the legacy download address /domus/domus.json that earlier pages and saved links use.
+cpSync(new URL('model/domus.json',out),new URL('domus.json',out));
 writeFileSync(new URL('_headers',dist),'/domus/*\n  Cache-Control: public, max-age=0, must-revalidate\n');
