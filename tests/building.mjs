@@ -29,6 +29,8 @@ const archive=await Zip.loadAsync(await fcstd(m));
 const xml=await archive.file('Document.xml').async('string');
 assert.equal((xml.match(/Part::Box/g)||[]).length,280);
 assert.match(xml,/Touched="1"/);
+assert.match(xml,/name="License"[^>]*><String value="CC BY-SA 4\.0 · © Andrew Malone and Good Ancestor Foundation"\/>/);
+assert.match(xml,/creativecommons\.org\/licenses\/by-sa\/4\.0\//);
 assert(!xml.includes('L2_pv'));
 console.log('PASS Domus geometry, changes, document isolation and export');
 

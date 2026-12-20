@@ -118,7 +118,9 @@ ${lengths}</Properties></Object>`;
   });
   zip.file('Document.xml',`<?xml version="1.0" encoding="UTF-8"?>
 <Document SchemaVersion="4" FileVersion="1">
-<Properties Count="1" TransientCount="0"><Property name="Label" type="App::PropertyString"><String value="${esc(title)} · conceptual volumes"/></Property></Properties>
+<Properties Count="3" TransientCount="0"><Property name="Label" type="App::PropertyString"><String value="${esc(title)} · conceptual volumes"/></Property>
+<Property name="License" type="App::PropertyString"><String value="CC BY-SA 4.0 · © Andrew Malone and Good Ancestor Foundation"/></Property>
+<Property name="LicenseURL" type="App::PropertyString"><String value="https://creativecommons.org/licenses/by-sa/4.0/"/></Property></Properties>
 <Objects Count="${parts.length}" Dependencies="0">
 ${parts.map((c,i)=>'<Object type="Part::Box" Touched="1" name="'+c.id+'" id="'+(i+1)+'" />').join('\n')}
 </Objects><ObjectData Count="${parts.length}">${data.join('\n')}</ObjectData></Document>`);
